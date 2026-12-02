@@ -1,8 +1,10 @@
 # Red light therapy: mitochondria and ATP
 
-An interactive educational module about ATP supply and use, mitochondrial proton gradients, light transport, and the evidence behind proposed effects of red light therapy. The continuous reading sequence is inspired by [Seeing Theory](https://seeing-theory.brown.edu/): make a prediction, change a meaningful variable, and examine connected changes in a diagram and graph.
+An interactive educational module about ATP supply and use, mitochondrial proton gradients, light transport, and the evidence behind proposed effects of red light therapy. The continuous reading sequence is inspired by [Seeing Theory](https://seeing-theory.brown.edu/): make a prediction, change a meaningful variable, and examine the result in a persistent diagram or comparison. Guided stages introduce the processes before exposing the full controls.
 
-[Open the live lesson](https://red-light-cell-lab-8m4q.sandy815324.chatgpt.site) — private access. Public GitHub publication is pending; the intended repository is `sandguine/red-light-cell-lab`.
+[Public GitHub repository](https://github.com/sandguine/red-light-cell-lab) · [Hosted lesson](https://red-light-cell-lab-8m4q.sandy815324.chatgpt.site) — the Site remains owner-private.
+
+The preceding version is preserved at commit [`fd9bd3d4c4bbddf7a342cd01ccc5194859b59ae6`](https://github.com/sandguine/red-light-cell-lab/commit/fd9bd3d4c4bbddf7a342cd01ccc5194859b59ae6).
 
 ## Run locally
 
@@ -18,34 +20,40 @@ The page uses HTML, CSS, SVG, and JavaScript. It has no application backend, ana
 
 ## Curriculum
 
-The six sections form one continuous page, with chapter links for navigation. Descriptive headings, visible explanations, and nearby experiments replace the previous tabbed overview.
+The six sections form one continuous page, with chapter links for navigation. Each guided sequence keeps its diagram in place and introduces a limited comparison at each stage. Predictions are optional, and stages can be revisited.
 
 | Section | Learner's action | Relationship made visible |
 | --- | --- | --- |
-| **1. ATP supply and use** | Change production capacity and demand; compare lower and higher turnover. | ATP amount depends on production minus use. A similar pool can support different rates of turnover. |
-| **2. ATP production across a membrane** | Change electron-transport drive, proton leak, and cellular demand. | Proton pumping, the gradient, ATP formation, and ATP use change together over model time. |
-| **3. Light absorption and scattering** | Change absorption and scattering independently; repeat the same seeded sample or draw a new one. | Absorption ends a packet's path; scattering changes its direction. Returned, transmitted, absorbed, and escaped packets account for the sample. |
-| **4. Testing a cellular mechanism** | Compare intact neurons, isolated CCO, and cells without assembled CCO; predict before revealing reported results. Then inspect the mouse ATP experiment. | Different experimental settings test different parts of a proposed explanation. ATP content does not identify ATP-production rate. |
-| **5. Irradiance, time, and radiant exposure** | Compare equal-energy examples and alter pulse frequency, duty cycle, and duration. | Incident energy is the area under irradiance over time. Equal energy does not make every exposure pattern or biological outcome equivalent. |
+| **1. ATP supply and use** | Run two experiments: increase formation and use together, then increase use capacity alone from the same 50/50 reference. | Both flows can become 3.2× faster while ATP stays at 50. Increasing use alone lowers the ATP amount. Before/current rate bars distinguish flow from amount. |
+| **2. ATP production across a membrane** | Follow five stages: compartments, pumping, ATP synthase, demand, and leak. Predict and run each comparison before opening the full model. | Proton pumping builds a gradient; return through ATP synthase supports ATP formation. Demand and leak change the coupled flows in different ways. |
+| **3. Light absorption and scattering** | Follow three stages: a clear slab, absorption alone, and scattering alone. Reuse the same seeded sample for each comparison. | Absorption deposits energy; scattering changes direction. Packet fates account for the complete sample, including side escape and any unresolved paths. |
+| **4. Testing a cellular mechanism** | Locate CCO and ATP synthase, add the proposed light interaction, then compare intact neurons, isolated CCO, and cells without assembled CCO. Reveal the reported results and inspect the mouse ATP experiment. | Solid respiratory relationships and dashed hypotheses remain distinct. Different experiments test different causal claims; ATP content does not identify ATP-production rate. |
+| **5. Irradiance, time, and radiant exposure** | Follow three stages: compare time and intensity, change pulse frequency at fixed duty cycle, then change duty cycle. | Equal-area continuous exposures can use different settings. Frequency can change pulse timing without changing energy; duty cycle changes total on-time. |
 | **6. From a measured change to a clinical claim** | Compare treatment and control means; show and hide standard deviations; consider a new claim. | Average changes, participant variation, study design, and applicability answer different questions. |
 
-The global motion control pauses or resumes the dynamic models. The page respects a reduced-motion preference, and the ATP models provide explicit stepping. Sources and model assumptions remain available in expandable disclosures. Study controls, chart marks, and exact-value tables are keyboard accessible.
+Optional disclosures expose the full mitochondrial, light, and exposure controls. Opening the mitochondrial explorer resets to its full reference model; closing the light or exposure explorer restores the guided experiment. The ATP introduction stays focused on its two comparisons; the earlier full ATP laboratory remains available as an exported mount function.
+
+The global motion control pauses or resumes dynamic models. The page respects reduced motion, and the ATP and membrane models provide explicit stepping. Sources and assumptions remain available in disclosures. Study controls, chart marks, and exact-value tables support keyboard access. These are implementation choices, not evidence that the lesson improves learning.
 
 ## Files and module interfaces
 
 | File | Purpose |
 | --- | --- |
 | `dist/index.html` | Reading sequence, lesson explanations, source notes, and mount points. |
-| `dist/styles.css` | Shared typography, navigation, continuous-page layout, and mechanism comparison styles. |
-| `dist/app.js` | Module mounting, global motion state, mechanism experiments, chapter navigation, and source disclosures. |
-| `dist/labs/mitochondria.mjs` and `.css` | ATP-pool and mitochondrial membrane models, diagrams, controls, and live histories. |
-| `dist/labs/light.mjs` and `.css` | Seeded photon-packet transport model and fate counts. |
-| `dist/labs/exposure.mjs` and `.css` | Exact exposure arithmetic, accumulated energy, and pulse waveform. |
+| `dist/styles.css` | Shared typography, navigation, and continuous-page layout. |
+| `dist/app.js` | Module mounting, global motion state, chapter navigation, and source disclosures. |
+| `dist/labs/atp-intro.mjs` and `.css` | Two guided ATP comparisons using the pure pool model, a persistent cycle, and before/current flow bars. |
+| `dist/labs/mitochondria.mjs` and `.css` | Pure ATP and membrane models, five-stage membrane guide, optional full explorer and histories, and the retained full ATP laboratory. |
+| `dist/labs/light.mjs` and `.css` | Three-stage light guide, seeded packet transport, fate counts, and optional combined controls. |
+| `dist/labs/exposure.mjs` and `.css` | Three-stage exposure guide, exact physical arithmetic, area comparison, pulse waveform, and optional full controls. |
+| `dist/labs/mechanism.mjs` and `.css` | Five-view qualitative mechanism map with source-linked experimental results; no simulated treatment response. |
 | `dist/labs/studies.mjs` and `.css` | Original interactive charts, descriptive comparisons, exact values, and provenance. |
 | `dist/data/evidence.json` | Published study numbers, units, sample sizes, protocol notes, sources, and discovery trails. |
 | `.openai/hosting.json` | Static Site configuration; the published directory is `dist/`. |
 
-The mount functions are `mountEnergyLab`, `mountMitochondriaLab`, `mountLightLab`, `mountExposureLab`, and asynchronous `mountStudyLab`. Each takes a root element and options, and returns a handle with `setPaused(boolean)` and `destroy()`. Static visualizations need no animation to pause. Study mounts take `chartId: 'atp'` or `'collagen'`; an optional `data` object supplies the parsed dataset directly, otherwise `dataUrl` is fetched.
+The current application mounts `mountATPIntroduction`, `mountMitochondriaLab`, `mountLightLab`, `mountExposureLab`, `mountMechanismLab`, and asynchronous `mountStudyLab`. Each takes a root element and returns a handle with `setPaused(boolean)` and `destroy()`; applicable mounts also accept options. Static visualizations need no animation to pause. `mountEnergyLab` remains exported from `mitochondria.mjs` but is not mounted by the current application.
+
+Study mounts take `chartId: 'atp'` or `'collagen'`; an optional `data` object supplies the parsed dataset directly, otherwise `dataUrl` is fetched.
 
 The mathematical parts can be imported without a DOM:
 
@@ -87,6 +95,8 @@ dA/dt = ATP production − ATP use
 ```
 
 The constants make the teaching dynamics readable. The factor `0.8` is an arbitrary scale conversion, not a proton-to-ATP stoichiometric ratio. A drawn proton does not represent one ATP molecule. Fuel, oxygen, phosphate, membrane area, and other transport are assumed available or constant; several proteins are combined into a simplified pump. The diagram preserves compartment direction: pumping goes from matrix to intermembrane space, while proton return through ATP synthase goes toward the matrix. The underlying biological account is linked to [Alberts et al., *Molecular Biology of the Cell*](https://www.ncbi.nlm.nih.gov/books/NBK26894/).
+
+The guided pumping stage isolates `dG/dt = 1.15 × electron_drive × (1 − G)`: both proton-return routes are closed and ATP is held fixed. Later stages use the coupled equations above with the processes explicitly disabled by that experiment set to zero. Each stage states its starting conditions; these controlled comparisons are not one continuous cell history.
 
 The light model uses equal-energy packets in a flat, uniform, two-dimensional slab. Lengths and absorption/scattering rates are normalized. Scattering is isotropic; boundary reflection, tissue layers, and wavelength-dependent optical properties are omitted. It therefore supplies no penetration depth in centimeters or wavelength-specific treatment prediction. Its conceptual background is the [MCML photon-transport methods paper](https://pubmed.ncbi.nlm.nih.gov/7587160/); this teaching model is not an implementation or validation of MCML.
 
@@ -134,9 +144,9 @@ The photon output accounts for every packet, including an explicit unresolved ca
 
 ## Verification status
 
-Focused model validation has been completed for pool and gradient bounds, the intended effects of parameter changes, seeded photon reproducibility and fate accounting, exposure-unit arithmetic, and exact study values and descriptive comparisons. Dataset validation guards the group order and fixed chart-axis assumptions rather than silently clipping incompatible data.
+All 10 model and dataset tests pass. They check pool and gradient bounds, parameter effects, seeded photon reproducibility and fate accounting, exposure arithmetic, and exact study values and descriptive comparisons. Dataset validation guards group order and fixed chart-axis assumptions rather than silently clipping incompatible data.
 
-The integrated page was checked in the browser at desktop width and in 360 px and 820 px frames. Model controls, pause/step/reset, both muscle datasets, collagen comparisons and SD visibility, mechanism results, source disclosures, keyboard chart selection, and responsive navigation were exercised. No page-wide horizontal overflow was found at the checked sizes. The narrow-screen comparison selects use a full-width layout so their selected labels remain readable.
+Integrated browser QA exercised the guided ATP experiments, all five membrane stages, light absorption/scattering, continuous and pulsed exposure comparisons, mechanism result disclosures, study comparisons, keyboard chart selection, global pause, and return from optional exploration. The page was inspected at desktop width and in 345 px and 820 px frames; no page-wide horizontal overflow was found at these checked sizes. Two narrow-screen molecular-diagram labels were repositioned after review. No learner-effectiveness evaluation has been conducted.
 
 Run the ten reproducible model and dataset checks with:
 

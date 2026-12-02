@@ -174,3 +174,91 @@
 @media (prefers-reduced-motion: reduce) {
   :is(.energy-lab, .mito-lab) button { transition: none; }
 }
+
+/* The membrane lesson introduces one process at a time. The ATP lab above is unchanged. */
+.mito-lab [hidden] { display: none !important; }
+.mito-lab .mito-stage-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--lab-rule); }
+.mito-lab .mito-stage-bar > p { color: var(--lab-muted); font-size: 14px; font-weight: 500; }
+.mito-lab .mito-stage-navigation { display: flex; gap: 7px; margin-left: auto; }
+.mito-lab .mito-stage-navigation button { padding: 8px 13px; min-height: 40px; }
+.mito-lab .mito-stage-navigation button:disabled { cursor: default; color: #8b94a0; background: #f8f9fa; border-color: #e1e6ec; }
+.mito-lab .mito-skip { padding: 7px 0; color: var(--lab-blue); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+.mito-lab .mito-guide-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .9fr); grid-template-areas: "diagram copy" "diagram controls"; grid-template-rows: auto 1fr; gap: 20px 36px; align-items: start; }
+.mito-lab .mito-stage-copy { grid-area: copy; min-width: 0; padding-top: 10px; }
+.mito-lab .mito-stage-copy h3 { font-size: 23px; line-height: 1.4; margin-bottom: 13px; }
+.mito-lab .mito-stage-copy > p { font-size: 16px; line-height: 1.65; color: var(--lab-muted); }
+.mito-lab .mito-stage-copy .mito-stage-question { color: var(--lab-ink); font-weight: 550; margin-top: 18px; }
+.mito-lab .mito-guide-diagram { grid-area: diagram; min-width: 0; }
+.mito-lab .mito-guide-diagram .mito-membrane { margin: 0 auto; max-width: 560px; }
+.mito-lab .mito-membrane .mito-proton-text { fill: var(--lab-teal); }
+.mito-lab .mito-membrane .mito-use-text { fill: var(--lab-purple); }
+.mito-lab .mito-guide-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; color: var(--lab-muted); font-size: 14px; }
+.mito-lab .mito-guide-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.mito-lab .mito-guide-legend i { display: inline-block; width: 19px; height: 3px; background: #278575; flex: none; }
+.mito-lab .mito-guide-legend .mito-input-key { height: 0; background: none; border-top: 3px dashed #3974c4; }
+.mito-lab .mito-stage-controls { grid-area: controls; min-width: 0; }
+.mito-lab .mito-primary-action { min-height: 44px; padding: 11px 18px; border-color: var(--lab-blue); background: var(--lab-blue); color: #fff; font-size: 15px; font-weight: 550; }
+.mito-lab .mito-primary-action:hover { background: #2d62a9; color: #fff; }
+.mito-lab .mito-stage-setup { margin-top: 12px; color: var(--lab-muted); font-size: 14px; line-height: 1.6; }
+.mito-lab .mito-stage-result { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--lab-rule); font-size: 16px; line-height: 1.65; }
+.mito-lab .mito-stage-quantity { margin-bottom: 22px; }
+.mito-lab .mito-stage-quantity > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 16px; margin-bottom: 9px; font-size: 14px; }
+.mito-lab .mito-stage-quantity output { color: var(--lab-muted); font-size: 14px; }
+.mito-lab .mito-quantity-track { height: 8px; background: #edf1f5; overflow: hidden; }
+.mito-lab .mito-quantity-track > span { display: block; height: 100%; background: #3974c4; }
+.mito-lab .mito-prediction { margin-bottom: 20px; }
+.mito-lab .mito-prediction > p { font-size: 14px; color: var(--lab-muted); margin-bottom: 10px; }
+.mito-lab .mito-prediction > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.mito-lab .mito-prediction button { padding: 9px 12px; min-height: 40px; }
+.mito-lab .mito-prediction button[aria-pressed="true"] { color: #214c80; border-color: #3974c4; background: #edf4fc; }
+.mito-lab .mito-leak-comparison { margin-top: 20px; }
+.mito-lab .mito-leak-comparison table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.mito-lab .mito-leak-comparison caption { text-align: left; font-weight: 600; margin-bottom: 10px; }
+.mito-lab .mito-leak-comparison th,
+.mito-lab .mito-leak-comparison td { padding: 9px 7px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--lab-rule); }
+.mito-lab .mito-leak-comparison th:first-child { padding-left: 0; width: 44%; font-weight: 500; }
+.mito-lab .mito-leak-comparison td { width: 28%; }
+.mito-lab .mito-leak-comparison td strong { font-weight: 600; }
+.mito-lab .mito-leak-comparison > p { font-size: 14px; line-height: 1.6; color: var(--lab-muted); margin-top: 11px; }
+.mito-lab .mito-pair-bar { display: block; width: 100%; height: 5px; background: #edf1f5; margin: 3px 0 7px; }
+.mito-lab .mito-pair-bar i { display: block; height: 100%; background: #8793a3; }
+.mito-lab .mito-pair-after i { background: #3974c4; }
+.mito-lab .mito-explorer { margin-top: 22px; border-block: 1px solid var(--lab-rule); }
+.mito-lab .mito-explorer > summary { padding: 16px 0; cursor: pointer; color: var(--lab-blue); font-size: 15px; font-weight: 550; }
+.mito-lab .mito-explorer-intro { max-width: 80ch; color: var(--lab-muted); font-size: 15px; line-height: 1.65; margin-bottom: 24px; }
+.mito-lab .mito-full-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: start; gap: 30px; margin-bottom: 24px; }
+.mito-lab .mito-full-grid > .lab-controls { border-left: 0; padding-left: 0; padding-right: 25px; border-right: 1px solid var(--lab-rule); }
+.mito-lab .mito-full-observation { min-width: 0; }
+.mito-lab .mito-full-observation .lab-metrics { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mito-lab .mito-full-observation .lab-feedback,
+.mito-lab .mito-full-observation .mito-flow-balance { min-height: 0; }
+.mito-lab .mito-full-observation .lab-plots { grid-template-columns: 1fr; }
+.mito-lab .mito-explorer .lab-assumptions { padding-bottom: 18px; }
+.mito-lab[data-mito-mode="explore"] .mito-guide-grid { grid-template-rows: auto; grid-template-areas: "diagram copy"; }
+.mito-lab[data-mito-mode="explore"] .mito-stage-bar { margin-bottom: 20px; }
+
+@media (max-width: 760px) {
+  .mito-lab .mito-guide-grid { grid-template-columns: 1fr; grid-template-areas: "copy" "diagram" "controls"; gap: 22px; }
+  .mito-lab .mito-stage-copy { padding-top: 0; }
+  .mito-lab .mito-stage-copy h3 { font-size: 21px; }
+  .mito-lab .mito-stage-copy .mito-stage-question { margin-top: 12px; }
+  .mito-lab .mito-guide-diagram .mito-membrane { max-width: 480px; }
+  .mito-lab .mito-guide-legend { justify-content: center; }
+  .mito-lab .mito-full-grid { grid-template-columns: 1fr; gap: 26px; }
+  .mito-lab .mito-full-grid > .lab-controls { border-right: 0; border-top: 0; padding: 0; }
+  .mito-lab .mito-full-grid .lab-sliders { grid-template-columns: 1fr; }
+  .mito-lab .mito-full-grid .lab-field + .lab-field { margin-top: 0; }
+  .mito-lab[data-mito-mode="explore"] .mito-guide-grid { grid-template-areas: "copy" "diagram"; }
+}
+
+@media (max-width: 460px) {
+  .mito-lab .mito-stage-bar { gap: 8px 12px; margin-bottom: 19px; padding-bottom: 13px; }
+  .mito-lab .mito-stage-bar > p { max-width: 170px; }
+  .mito-lab .mito-stage-navigation { gap: 6px; }
+  .mito-lab .mito-stage-navigation button { padding-inline: 10px; }
+  .mito-lab .mito-skip { flex-basis: 100%; text-align: left; }
+  .mito-lab .mito-leak-comparison th,
+  .mito-lab .mito-leak-comparison td { padding-inline: 5px; }
+  .mito-lab .mito-stage-quantity { margin-bottom: 18px; }
+  .mito-lab .mito-guide-legend { justify-content: flex-start; }
+}

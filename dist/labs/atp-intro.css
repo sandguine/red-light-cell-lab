@@ -1,0 +1,105 @@
+.atp-intro {
+  --ai-ink: #223047;
+  --ai-muted: #586475;
+  --ai-line: #dce3eb;
+  --ai-gold: #b78327;
+  --ai-production: #278575;
+  --ai-use: #7b60ae;
+  color: var(--ai-ink);
+  background: #fff;
+  color-scheme: light;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.atp-intro *,
+.atp-intro *::before,
+.atp-intro *::after { box-sizing: border-box; }
+.atp-intro [hidden] { display: none !important; }
+.atp-intro p { margin: 0; }
+.atp-intro button { font: inherit; }
+.atp-intro button {
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid #bac7d6;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ai-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+.atp-intro button:hover:not(:disabled) { border-color: #778caa; background: #f4f7fa; }
+.atp-intro button:disabled { cursor: default; }
+.atp-intro button:disabled:not([aria-pressed="true"]) { color: #697385; background: #f8f9fb; }
+.atp-intro :is(button, summary):focus-visible { outline: 3px solid #3974c4; outline-offset: 4px; }
+.atp-intro .ai-stages { display: flex; gap: 8px; padding-bottom: 17px; border-bottom: 1px solid var(--ai-line); margin-bottom: 18px; }
+.atp-intro .ai-stages button { border-color: transparent; padding: 7px 13px; min-height: 36px; }
+.atp-intro .ai-stages button[aria-pressed="true"] { background: #edf2f7; border-color: #c5d0dd; font-weight: 600; }
+.atp-intro .ai-question { margin: 0 0 14px; color: var(--ai-ink); font-size: 18px; line-height: 1.5; letter-spacing: 0; font-weight: 600; max-width: 60ch; }
+.atp-intro .ai-predictions { margin: 0; padding: 0; border: 0; min-width: 0; }
+.atp-intro .ai-predictions legend { padding: 0; margin-bottom: 7px; font-size: 14px; font-weight: 500; }
+.atp-intro .ai-predictions legend span { color: var(--ai-muted); font-weight: 400; }
+.atp-intro .ai-predictions > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.atp-intro .ai-predictions button { min-height: 36px; padding: 7px 12px; font-weight: 400; }
+.atp-intro .ai-predictions button[aria-pressed="true"] { border-color: #8c713f; background: #fff5df; color: #684d19; }
+.atp-intro .ai-cycle-figure { margin: 15px 0 18px; }
+.atp-intro .ai-cycle { display: block; width: 100%; max-width: 440px; height: auto; margin-inline: auto; overflow: visible; }
+.atp-intro .ai-cycle text { font-family: inherit; font-size: 22px; fill: var(--ai-ink); }
+.atp-intro .ai-cycle .ai-formation-label { fill: #206f62; }
+.atp-intro .ai-cycle .ai-use-label { fill: #7155a3; }
+.atp-intro .ai-cycle .ai-phosphate { fill: var(--ai-muted); }
+.atp-intro .ai-cycle .ai-pool-label { font-size: 22px; font-weight: 500; }
+.atp-intro .ai-cycle .ai-pool-amount { font-size: 29px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.atp-intro .ai-flow { fill: none; stroke-linecap: round; }
+.atp-intro .ai-formation { stroke: var(--ai-production); }
+.atp-intro .ai-use { stroke: var(--ai-use); }
+.atp-intro .ai-pool-base { fill: #fafbfd; }
+.atp-intro .ai-atp-fill { fill: #f4dfac; }
+.atp-intro .ai-adp-fill { fill: #dfe6ef; }
+.atp-intro .ai-pool-outline { fill: none; stroke-width: 2; }
+.atp-intro .ai-atp-outline { stroke: var(--ai-gold); }
+.atp-intro .ai-adp-outline { stroke: #8694a6; }
+.atp-intro .ai-cycle-figure figcaption { text-align: center; color: var(--ai-muted); font-size: 14px; margin-top: 7px; }
+.atp-intro .ai-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 15px; }
+.atp-intro .ai-actions .ai-primary { background: #334b66; color: #fff; border-color: #334b66; }
+.atp-intro .ai-actions .ai-primary:hover { background: #273d55; border-color: #273d55; }
+.atp-intro .ai-observation { font-size: 16px; line-height: 1.6; }
+.atp-intro .ai-playback-note { margin-top: 8px; color: var(--ai-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.atp-intro .ai-comparison { margin-top: 19px; border-top: 1px solid var(--ai-line); padding-top: 14px; }
+.atp-intro .ai-comparison table { width: 100%; max-width: 560px; margin: 0; border-collapse: collapse; table-layout: fixed; font-size: 14px; line-height: 1.35; }
+.atp-intro .ai-comparison caption { text-align: left; color: var(--ai-ink); font-weight: 500; margin-bottom: 10px; }
+.atp-intro .ai-comparison caption span { color: var(--ai-muted); font-weight: 400; }
+.atp-intro .ai-comparison th,
+.atp-intro .ai-comparison td { text-align: left; padding: 4px 10px 4px 0; border: 0; vertical-align: middle; font-variant-numeric: tabular-nums; }
+.atp-intro .ai-comparison thead th { color: var(--ai-muted); font-weight: 400; padding-bottom: 6px; }
+.atp-intro .ai-comparison th:first-child { width: 24%; }
+.atp-intro .ai-comparison tbody th { font-weight: 500; }
+.atp-intro .ai-comparison td { width: 38%; }
+.atp-intro .ai-production-row { --ai-bar-color: var(--ai-production); }
+.atp-intro .ai-use-row { --ai-bar-color: var(--ai-use); }
+.atp-intro .ai-bar-track { display: inline-block; width: calc(100% - 43px); height: 8px; margin-right: 7px; vertical-align: 1px; background: #eff2f5; border-radius: 2px; overflow: hidden; }
+.atp-intro .ai-bar { display: block; height: 100%; background: var(--ai-bar-color); border-radius: 2px; }
+.atp-intro .ai-pool-comparison { margin-top: 10px; font-size: 14px; }
+.atp-intro .ai-pool-comparison strong { font-weight: 500; }
+.atp-intro .ai-assumptions { margin-top: 21px; border-top: 1px solid var(--ai-line); padding-top: 14px; }
+.atp-intro .ai-assumptions summary { color: var(--ai-muted); cursor: pointer; font-size: 14px; }
+.atp-intro .ai-assumptions p { color: var(--ai-muted); margin-top: 12px; font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
+.atp-intro .ai-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 480px) {
+  .atp-intro .ai-stages { gap: 5px; }
+  .atp-intro .ai-stages button { flex: 1 1 0; padding-inline: 7px; }
+  .atp-intro .ai-predictions > div { gap: 5px; }
+  .atp-intro .ai-predictions button { padding: 7px 8px; font-size: 14px; }
+  .atp-intro .ai-comparison caption span { display: block; margin-top: 3px; }
+  .atp-intro .ai-comparison th:first-child { width: 29%; }
+  .atp-intro .ai-comparison td { width: 35.5%; }
+  .atp-intro .ai-comparison th,
+  .atp-intro .ai-comparison td { padding-right: 7px; }
+  .atp-intro .ai-bar-track { width: 100%; margin: 0 0 3px; display: block; }
+}

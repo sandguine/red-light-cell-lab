@@ -378,148 +378,475 @@ export function mountEnergyLab(root, options = {}) {
 }
 
 function membraneMarkup(id) {
-  return `<svg class="mito-membrane" viewBox="0 0 480 390" role="img" aria-labelledby="${id}-diagram-title ${id}-diagram-desc">
-    <title id="${id}-diagram-title">Proton movement across the inner mitochondrial membrane</title>
-    <desc id="${id}-diagram-desc">The intermembrane space is above and the matrix is below. Electron transport pumps protons upward. Protons return downward through a leak or ATP synthase. The ATP synthase head faces the matrix. Solid teal paths represent protons; a dashed blue path represents energy from electron transfer.</desc>
+  return `<svg class="mito-membrane" viewBox="0 0 480 450" role="img" aria-labelledby="${id}-diagram-title ${id}-diagram-desc">
+    <title id="${id}-diagram-title">The inner mitochondrial membrane, introduced one process at a time</title>
+    <desc id="${id}-diagram-desc" data-diagram-description>The inner membrane separates the intermembrane space above from the matrix below.</desc>
     <defs>
       <marker id="${id}-proton-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L9 5L0 9" fill="none" stroke="#278575" stroke-width="1.7"/></marker>
       <marker id="${id}-electron-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L9 5L0 9" fill="none" stroke="#3974c4" stroke-width="1.7"/></marker>
+      <marker id="${id}-atp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L9 5L0 9" fill="none" stroke="#b78327" stroke-width="1.7"/></marker>
+      <marker id="${id}-use-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L9 5L0 9" fill="none" stroke="#7b60ae" stroke-width="1.7"/></marker>
+      <clipPath id="${id}-pool-clip"><circle cx="405" cy="348" r="31"/></clipPath>
     </defs>
-    <rect width="480" height="146" fill="#f0f6fb"/>
+    <rect data-ims-background width="480" height="146" fill="#f0f6fb"/>
     <text x="18" y="31" class="mito-compartment">Intermembrane space</text>
-    <g data-proton-cloud fill="#278575">${[[24,72],[51,102],[154,64],[181,108],[277,66],[310,111],[428,68],[454,111],[205,66],[328,62],[20,120],[450,50]].map(([x,y],i) => `<circle data-cloud="${i}" cx="${x}" cy="${y}" r="4.5"/>`).join('')}</g>
+    <text x="18" y="431" class="mito-compartment">Matrix</text>
+    <g data-part="cloud" fill="#278575" hidden>${[[24,72],[51,102],[154,64],[181,108],[277,66],[310,111],[428,68],[454,111],[205,66],[328,62],[20,120],[450,50]].map(([x,y],i) => `<circle data-cloud="${i}" cx="${x}" cy="${y}" r="4.5"/>`).join('')}</g>
     <rect x="0" y="146" width="480" height="39" fill="#e8edf2"/>
     <path d="M0 148H480 M0 183H480" stroke="#aab8c8" stroke-width="5"/>
-    <rect x="67" y="132" width="66" height="67" rx="14" fill="#dceafa" stroke="#3974c4" stroke-width="2.5"/>
-    <path d="M226 146V185 M254 146V185" stroke="#9fb7ad" stroke-width="3" stroke-dasharray="4 4"/>
-    <rect x="359" y="134" width="42" height="62" rx="12" fill="#e9e2f1" stroke="#7b60ae" stroke-width="2.5"/>
-    <rect x="374" y="194" width="12" height="45" rx="4" fill="#b9a4d0"/>
-    <ellipse cx="380" cy="249" rx="48" ry="29" fill="#e9e2f1" stroke="#7b60ae" stroke-width="2.5"/>
-    <path data-flow="pump" d="M100 231V71" fill="none" stroke="#278575" stroke-width="3" marker-end="url(#${id}-proton-arrow)"/>
-    <path data-flow="leak" d="M240 71V230" fill="none" stroke="#278575" stroke-width="3" marker-end="url(#${id}-proton-arrow)"/>
-    <path data-flow="synthase" d="M380 71V185Q380 213 408 213H438" fill="none" stroke="#278575" stroke-width="3" marker-end="url(#${id}-proton-arrow)"/>
-    <path data-electron-flow d="M31 274V201Q31 165 65 165" fill="none" stroke="#3974c4" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#${id}-electron-arrow)"/>
-    <g class="mito-proton-label" fill="#278575"><text x="100" y="61" text-anchor="middle">H⁺</text><text x="240" y="61" text-anchor="middle">H⁺</text><text x="380" y="61" text-anchor="middle">H⁺</text></g>
-    <circle data-particle="pump" r="7" fill="#278575"/>
-    <circle data-particle="leak" r="7" fill="#278575"/>
-    <circle data-particle="synthase" r="7" fill="#278575"/>
-    <text x="100" y="260" text-anchor="middle">Proton</text><text x="100" y="284" text-anchor="middle">pump</text>
-    <text x="240" y="260" text-anchor="middle">Leak</text>
-    <text x="380" y="309" text-anchor="middle">ATP</text><text x="380" y="333" text-anchor="middle">synthase</text>
-    <text x="18" y="321" fill="#3974c4">Electron</text><text x="18" y="345" fill="#3974c4">energy</text>
-    <text x="18" y="377" class="mito-compartment">Matrix</text>
+    <text data-membrane-label x="240" y="174" text-anchor="middle">Inner membrane</text>
+    <g data-part="pump" hidden>
+      <rect x="67" y="132" width="66" height="67" rx="14" fill="#dceafa" stroke="#3974c4" stroke-width="2.5"/>
+      <path data-flow="pump" d="M100 231V71" fill="none" stroke="#278575" stroke-width="3" marker-end="url(#${id}-proton-arrow)"/>
+      <circle data-particle="pump" r="7" fill="#278575"/>
+      <path data-electron-flow d="M31 274V201Q31 165 65 165" fill="none" stroke="#3974c4" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#${id}-electron-arrow)"/>
+      <text x="100" y="61" text-anchor="middle" class="mito-proton-text">H⁺</text>
+      <text x="100" y="260" text-anchor="middle">Proton</text><text x="100" y="284" text-anchor="middle">pump</text>
+      <text x="18" y="321" fill="#3974c4">Electron</text><text data-electron-label x="18" y="345" fill="#3974c4">input</text>
+    </g>
+    <g data-part="synthase" hidden>
+      <rect x="359" y="134" width="42" height="62" rx="12" fill="#e9e2f1" stroke="#7b60ae" stroke-width="2.5"/>
+      <rect x="374" y="194" width="12" height="45" rx="4" fill="#b9a4d0"/>
+      <ellipse cx="380" cy="249" rx="48" ry="29" fill="#e9e2f1" stroke="#7b60ae" stroke-width="2.5"/>
+      <path data-flow="synthase" d="M380 71V185Q380 213 408 213H438" fill="none" stroke="#278575" stroke-width="3" marker-end="url(#${id}-proton-arrow)"/>
+      <circle data-particle="synthase" r="7" fill="#278575"/>
+      <text x="380" y="61" text-anchor="middle" class="mito-proton-text">H⁺</text>
+      <text x="378" y="302" text-anchor="middle">ATP synthase</text>
+      <circle cx="405" cy="348" r="31" fill="#fcf8ee" stroke="#d9c391" stroke-width="1.5"/>
+      <rect data-atp-pool-fill x="374" y="348" width="62" height="62" fill="#b78327" opacity=".27" clip-path="url(#${id}-pool-clip)"/>
+      <text x="235" y="356" text-anchor="middle">ADP + Pᵢ</text>
+      <path data-formation-flow d="M306 348H366" fill="none" stroke="#b78327" stroke-width="2.5" marker-end="url(#${id}-atp-arrow)"/>
+      <text x="405" y="356" text-anchor="middle">ATP</text>
+    </g>
+    <g data-part="demand" hidden>
+      <path data-flow="use" d="M405 382Q307 436 208 382" fill="none" stroke="#7b60ae" stroke-width="3" marker-end="url(#${id}-use-arrow)"/>
+      <circle data-particle="use" r="5" fill="#7b60ae"/>
+      <text x="309" y="437" text-anchor="middle" class="mito-use-text">ATP use</text>
+    </g>
+    <g data-part="leak" hidden>
+      <path d="M226 146V185 M254 146V185" stroke="#9fb7ad" stroke-width="3" stroke-dasharray="4 4"/>
+      <path data-flow="leak" d="M240 71V230" fill="none" stroke="#278575" stroke-width="3" marker-end="url(#${id}-proton-arrow)"/>
+      <circle data-particle="leak" r="7" fill="#278575"/>
+      <text x="240" y="61" text-anchor="middle" class="mito-proton-text">H⁺</text>
+      <text x="240" y="260" text-anchor="middle">Leak</text>
+    </g>
   </svg>`;
 }
 
-/** Mount the coupled gradient/ATP exercise. options.paused defaults to reduced-motion preference. */
+const MITO_STAGES = [
+  {
+    short: 'Compartments', title: 'Two spaces separated by a membrane',
+    introduction: 'The matrix lies inside this membrane. The intermembrane space is on its other side.',
+    question: 'How can keeping these two spaces separate help a cell make ATP?',
+    action: 'Introduce the pump',
+    setup: 'Start with the boundary. Add one process at a time.',
+  },
+  {
+    short: 'Pumping', title: 'Electron transport builds a proton gradient',
+    introduction: 'Energy released by electron transfer drives proton pumping out of the matrix.',
+    question: 'What happens when protons are pumped out, but cannot return?',
+    action: 'Run pumping',
+    setup: 'Isolated experiment: start with no gradient. Return routes are closed and ATP is held fixed.',
+    duration: 4, speed: 1,
+  },
+  {
+    short: 'ATP synthase', title: 'Proton return supports ATP formation',
+    introduction: 'ATP synthase provides a return route. Its catalytic head faces the matrix, where ADP and phosphate form ATP.',
+    question: 'Can a stored gradient support ATP formation after the pump stops?',
+    action: 'Allow proton return',
+    setup: 'New starting state: a strong gradient and a smaller ATP pool. Electron input, ATP use and leak are off.',
+    duration: 15, speed: 3,
+  },
+  {
+    short: 'Demand', title: 'Using ATP returns ADP to the pool',
+    introduction: 'Cellular work uses ATP and returns ADP. ATP synthase can then use that ADP again.',
+    question: 'If ATP use increases, how does ATP formation respond?',
+    action: 'Increase ATP use',
+    setup: 'Reset to a balance with low ATP use. Electron drive stays fixed; leak is off.',
+    duration: 40, speed: 8,
+  },
+  {
+    short: 'Leak', title: 'A leak separates pumping from ATP formation',
+    introduction: 'Protons can return without passing through ATP synthase. This return route does not form ATP.',
+    question: 'With electron drive fixed, will more leak make proton pumping slower or faster?',
+    action: 'Increase proton leak',
+    setup: 'Reset to the full model’s reference balance, with a small existing leak. Electron drive and demand stay fixed.',
+    duration: 40, speed: 8,
+  },
+];
+
+function settledMembraneState(params, initial = MITO_INITIAL_STATE) {
+  let state = { ...initial, time: 0 };
+  for (let i = 0; i < 1600; i += 1) state = stepMitochondria(state, params, 0.05);
+  return { ...state, time: 0 };
+}
+
+/**
+ * Guided introduction to the existing model. The pumping-only stage is a
+ * separate, explicitly sealed-membrane case: dG/dt = 1.15 e(1-G), A held fixed.
+ * All later experiments use stepMitochondria with disabled processes set to zero.
+ * Opening the optional explorer resets to the complete reference model.
+ */
 export function mountMitochondriaLab(root, options = {}) {
   if (!root?.ownerDocument) throw new TypeError('mountMitochondriaLab requires a DOM element');
   const id = `mito-${++nextId}`;
+  const win = root.ownerDocument.defaultView;
   root.classList.add('mito-lab');
-  root.innerHTML = `<div class="lab-workspace">
-    <div class="lab-observation">
-      <h3>A proton gradient connects electron transport to ATP formation</h3>
-      <p class="lab-intro">Change one process and follow the effects through the membrane, the gradient and the ATP pool.</p>
-      ${membraneMarkup(id)}
-      <div class="mito-legend"><span><i class="mito-proton-key"></i>Proton movement</span><span><i class="mito-electron-key"></i>Electron energy input</span><span><i class="mito-membrane-key"></i>Inner membrane</span></div>
-      <p class="lab-caption">Protons return through the membrane part of ATP synthase. Its head faces the matrix, where ADP + Pᵢ → ATP is supported by this flow. Return through a leak does not form ATP. Shapes and movement are schematic.</p>
-      <div class="lab-metrics mito-metrics">
-        <div><span>Gradient</span><strong data-value="gradient">61</strong><small>normalized 0–100</small></div>
-        <div><span>ATP pool</span><strong data-value="atp">59</strong><small>of 100 pool units</small></div>
-        <div><span>ATP formed</span><strong data-value="production">21.0</strong><small>relative flux</small></div>
-        <div><span>ATP used</span><strong data-value="use">21.0</strong><small>relative flux</small></div>
-      </div>
-      <p class="lab-feedback" data-feedback></p>
-      <p class="mito-flow-balance" data-flow-balance></p>
+  root.innerHTML = `<div class="mito-stage-bar">
+    <p data-stage-position>1 of 5 · Compartments</p>
+    <div class="mito-stage-navigation" role="group" aria-label="Mitochondrial lesson stages">
+      <button type="button" data-guide="back">Back</button><button type="button" data-guide="next">Next</button>
     </div>
-    ${controlsMarkup(id, [
-      ['drive', 'Electron-transport drive', 'Capacity to move protons out of the matrix. A larger gradient opposes pumping.'],
-      ['leak', 'Proton leak', 'Return across the membrane without ATP formation.'],
-      ['demand', 'Cellular demand', 'ATP use that returns ADP to the pool.'],
-    ], [
-      ['baseline', 'Reference state', 'Pumping, return and ATP turnover balance.'],
-      ['leak', 'Increase proton leak', 'Keep electron drive and demand fixed.'],
-      ['supply', 'Reduce electron drive', 'Keep leak and demand fixed.'],
-    ])}
+    <button type="button" class="mito-skip" data-guide="explore">Skip to full model</button>
   </div>
-  <div class="lab-plots">
-    ${plotMarkup(`${id}-pools`, 'Gradient and ATP pool (normalized 0–100)', ['gradient', 'atp'])}
-    ${plotMarkup(`${id}-rates`, 'ATP formation and use (relative flux)', ['production', 'use'])}
+  <div class="mito-guide-grid">
+    <div class="mito-stage-copy"><h3 data-stage-title></h3><p data-stage-introduction></p><p class="mito-stage-question" data-stage-question></p></div>
+    <div class="mito-guide-diagram">
+      ${membraneMarkup(id)}
+      <div class="mito-guide-legend" data-guide-legend hidden><span><i></i>Proton movement</span><span><i class="mito-input-key"></i>Energy from electron transfer</span></div>
+    </div>
+    <div class="mito-stage-controls" data-guided-controls>
+      <div class="mito-prediction" data-prediction-group hidden><p>Choose a prediction, or run the experiment directly.</p><div role="group" aria-label="Predict the change in proton pumping"><button type="button" data-prediction="slower" aria-pressed="false">Slower</button><button type="button" data-prediction="faster" aria-pressed="false">Faster</button><button type="button" data-prediction="same" aria-pressed="false">Unchanged</button></div></div>
+      <div class="mito-stage-quantity" data-stage-quantity hidden><div><span data-quantity-label></span><output data-quantity-description></output></div><div class="mito-quantity-track" role="meter" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" data-quantity-meter><span data-quantity-fill></span></div></div>
+      <button type="button" class="mito-primary-action" data-guide="run"></button>
+      <p class="mito-stage-setup" data-stage-setup></p>
+      <p class="mito-stage-result" data-stage-result></p>
+      <div class="mito-leak-comparison" data-leak-comparison hidden>
+        <table><caption>Paired model comparison</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>
+          ${[['gradient', 'Proton gradient'], ['production', 'ATP formation'], ['pump', 'Proton pumping']].map(([key, label]) => `<tr><th scope="row">${label}</th><td><span class="mito-pair-bar" aria-hidden="true"><i style="width:50%"></i></span>1.00</td><td><span class="mito-pair-bar mito-pair-after" aria-hidden="true"><i data-comparison-bar="${key}"></i></span><strong data-comparison="${key}"></strong></td></tr>`).join('')}
+        </tbody></table><p>Each row is scaled to its own before value. These are ratios from the teaching model, not study measurements.</p>
+      </div>
+    </div>
   </div>
-  <p class="lab-comparison">Each preset starts from the same reference state. Watch the <strong>initial imbalance</strong>, then the new balance that develops. Use Step to advance one unit of model time.</p>
-  <details class="lab-assumptions"><summary>What this model assumes</summary><p>Electron transport supplies energy for proton pumping. The normalized gradient combines electrical and chemical differences across the membrane. ATP synthase requires both that gradient and available ADP. Demand consumes ATP and restores ADP.</p><p>The pool of ATP + ADP is fixed; fuel, oxygen and phosphate are treated as available. Shapes combine several proteins into a simple pump and omit cristae and other transport. The numerical scales and rates were chosen for teaching. They are not measurements, molecular stoichiometry or a model of red-light treatment.</p><p>Relative flux means a rate in the model’s arbitrary units. No plotted value predicts a person’s ATP, treatment response or ideal dose.</p></details>
-  <p class="lab-model-note">Illustrative model, normalized units; not fitted to red-light therapy data.</p>
-  <p class="lab-sr-only" role="status" data-announcement></p>`;
+  <p class="lab-model-note">Illustrative model in normalized units; not fitted to red-light therapy data. Shapes and proton counts are schematic.</p>
+  <details class="mito-explorer" data-explorer><summary>Explore the full model</summary>
+    <p class="mito-explorer-intro">Opening this panel resets to the full reference model. All processes are active. Changing a slider continues from the current state; each preset starts again from the reference.</p>
+    <div class="mito-full-grid">
+      ${controlsMarkup(`${id}-full`, [
+        ['drive', 'Electron-transport drive', 'Capacity for pumping; a larger gradient opposes proton movement outward.'],
+        ['leak', 'Proton leak', 'Return across the membrane without ATP formation.'],
+        ['demand', 'Cellular demand', 'ATP use that returns ADP to the pool.'],
+      ], [
+        ['baseline', 'Reference state', 'Pumping, return and ATP turnover balance.'],
+        ['leak', 'Increase proton leak', 'Keep electron drive and demand fixed.'],
+        ['supply', 'Reduce electron drive', 'Keep leak and demand fixed.'],
+      ])}
+      <div class="mito-full-observation">
+        <div class="lab-metrics mito-metrics">
+          <div><span>Gradient</span><strong data-value="gradient"></strong><small>normalized 0–100</small></div>
+          <div><span>ATP pool</span><strong data-value="atp"></strong><small>of 100 pool units</small></div>
+          <div><span>ATP formed</span><strong data-value="production"></strong><small>relative ATP flux</small></div>
+          <div><span>ATP used</span><strong data-value="use"></strong><small>relative ATP flux</small></div>
+        </div>
+        <p class="lab-feedback" data-feedback></p><p class="mito-flow-balance" data-flow-balance></p>
+        <div class="lab-plots">${plotMarkup(`${id}-pools`, 'Gradient and ATP pool (normalized 0–100)', ['gradient', 'atp'])}${plotMarkup(`${id}-rates`, 'ATP formation and use (relative ATP flux)', ['production', 'use'])}</div>
+      </div>
+    </div>
+    <details class="lab-assumptions"><summary>Model assumptions</summary><p>The gradient combines electrical and chemical differences across the membrane. ATP synthase depends on the gradient and available ADP; demand consumes ATP and restores ADP. ATP + ADP is fixed, and fuel, oxygen and phosphate are treated as available. The rate constants and numerical scales are teaching choices, not measured kinetics or molecular stoichiometry.</p><p>The guided pumping stage closes both return routes and holds ATP fixed. Subsequent stages use the full equations with the explicitly disabled processes set to zero. No model variable represents light or a treatment response.</p></details>
+  </details>
+  <p class="lab-sr-only" role="status" aria-live="polite" data-announcement></p>`;
 
-  let state = { ...MITO_INITIAL_STATE };
-  let params = { ...MITO_PRESETS.baseline };
+  let stage = 0;
+  let exploring = false;
+  let runStatus = 'ready';
+  let prediction = null;
+  let state = { gradient: 0, atp: 0.35, time: 0 };
+  let params = { drive: 0, leak: 0, demand: 0 };
+  let referenceState = { ...state };
+  let referenceRates = {};
   let activePreset = 'baseline';
-  let history = [makeHistory(state, mitochondriaRates(state, params))];
+  let history = [makeHistory(MITO_INITIAL_STATE, mitochondriaRates(MITO_INITIAL_STATE, MITO_PRESETS.baseline))];
+  let pausedPreference = Boolean(options.paused ?? win.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
+  let phases = { pump: 0, synthase: 0, leak: 0, use: 0 };
   let clock;
-  function render() {
-    const rates = mitochondriaRates(state, params);
+  const explorer = root.querySelector('[data-explorer]');
+  const query = selector => root.querySelector(selector);
+  const visible = (selector, show) => query(selector).toggleAttribute('hidden', !show);
+  const announce = text => { query('[data-announcement]').textContent = text; };
+
+  function currentRates() {
+    if (exploring || stage >= 2) return mitochondriaRates(state, params);
+    const pump = stage === 1 ? 1.15 * params.drive * (1 - state.gradient) : 0;
+    return { pump, synthase: 0, leak: 0, production: 0, use: 0, gradientBalance: pump, atpBalance: 0, adp: 1 - state.atp };
+  }
+
+  function resetStage() {
+    runStatus = 'ready';
+    prediction = null;
+    phases = { pump: 0, synthase: 0, leak: 0, use: 0 };
+    if (stage <= 1) {
+      state = { gradient: 0, atp: 0.35, time: 0 };
+      params = { drive: stage === 1 ? 0.65 : 0, leak: 0, demand: 0 };
+    } else if (stage === 2) {
+      state = { gradient: 0.8, atp: 0.25, time: 0 };
+      params = { drive: 0, leak: 0, demand: 0 };
+    } else if (stage === 3) {
+      params = { drive: 0.65, leak: 0, demand: 0.15 };
+      state = settledMembraneState(params);
+    } else {
+      params = { ...MITO_PRESETS.baseline };
+      state = { ...MITO_INITIAL_STATE };
+    }
+    referenceState = { ...state };
+    referenceRates = currentRates();
+    clock?.setPaused(true);
+    render();
+  }
+
+  function stageExplanation(rates) {
+    if (stage === 0 || runStatus === 'ready') return '';
+    if (stage === 1) return state.gradient < 0.45
+      ? 'Protons accumulate outside the matrix. The gradient is building.'
+      : 'The gradient grows, but pumping slows. A stronger gradient increasingly opposes further pumping.';
+    if (stage === 2) return 'ATP accumulates while the stored gradient falls. Protons leave the membrane channel into the matrix; they do not pass through the catalytic head.';
+    if (stage === 3) return rates.atpBalance < -0.003
+      ? 'ATP use initially exceeds formation. As ATP is used, ADP becomes available and ATP formation speeds up.'
+      : 'A new balance develops: ATP formation and use are faster, while the ATP pool is smaller. More returned ADP supports more turnover.';
+    if (runStatus !== 'complete') return 'The leak lowers the gradient. Watch ATP formation and proton pumping respond differently.';
+    const predictionFeedback = prediction === null ? '' : prediction === 'faster' ? 'Your prediction matches this model. ' : 'This model predicts faster pumping. ';
+    return `${predictionFeedback}A lower gradient provides less drive for ATP formation, but also less resistance to proton pumping. The same electron drive therefore supports faster pumping and slower ATP formation.`;
+  }
+
+  function renderDiagram(rates) {
+    const full = exploring;
+    visible('[data-part="cloud"]', full || stage >= 1);
+    visible('[data-part="pump"]', full || stage >= 1);
+    visible('[data-part="synthase"]', full || stage >= 2);
+    visible('[data-part="demand"]', full || stage >= 3);
+    visible('[data-part="leak"]', full || stage >= 4);
+    visible('[data-membrane-label]', !full && stage === 0);
+    visible('[data-guide-legend]', full || stage >= 1);
+    query('[data-diagram-description]').textContent = full
+      ? 'All model processes are present. Protons are pumped from the matrix into the intermembrane space and return through ATP synthase or a leak. The synthase head faces the matrix. ATP use returns ADP.'
+      : [
+        'The inner membrane separates the intermembrane space above from the matrix below. No processes have been introduced yet.',
+        'Energy from electron transfer supports proton pumping from the matrix up into the intermembrane space. This isolated experiment has no proton-return routes.',
+        'The pump is off. Protons return through the membrane part of ATP synthase into the matrix, beside its stalk. Its catalytic head faces the matrix, where ADP and phosphate form ATP. ATP use and leak are off.',
+        'Electron input is restored. ATP use returns ADP to ATP synthase. The leak path is absent in this experiment.',
+        'The full model includes a leak path that returns protons without forming ATP. Electron drive and cellular demand remain fixed during this experiment.',
+      ][stage];
+    for (const key of ['pump', 'synthase', 'leak', 'use']) {
+      const path = query(`[data-flow="${key}"]`);
+      path.setAttribute('stroke-width', 1.5 + rates[key] * 8);
+      path.style.opacity = rates[key] > 0.0005 ? '1' : '.16';
+      const progress = phases[key];
+      const synthasePosition = progress < 0.65 ? [380, 71 + 114 * progress / 0.65]
+        : progress < 0.85 ? quadraticPoint([380, 185], [380, 213], [408, 213], (progress - 0.65) / 0.2)
+          : [408 + 30 * (progress - 0.85) / 0.15, 213];
+      const position = key === 'pump' ? [100, 231 - 160 * progress]
+        : key === 'leak' ? [240, 71 + 159 * progress]
+          : key === 'use' ? quadraticPoint([405, 382], [307, 436], [208, 382], progress) : synthasePosition;
+      updateParticle(query(`[data-particle="${key}"]`), position, rates[key]);
+    }
+    query('[data-electron-flow]').style.opacity = params.drive > 0 ? '1' : '.18';
+    query('[data-electron-label]').textContent = params.drive > 0 ? 'input' : 'input off';
+    query('[data-formation-flow]').setAttribute('stroke-width', 1.5 + rates.production * 8);
+    query('[data-formation-flow]').style.opacity = rates.production > 0.0005 ? '1' : '.18';
+    query('[data-atp-pool-fill]').setAttribute('y', 379 - state.atp * 62);
+    root.querySelectorAll('[data-cloud]').forEach(dot => { dot.style.opacity = Number(dot.dataset.cloud) < Math.round(state.gradient * 12) ? '.75' : '.06'; });
+  }
+
+  function renderGuide(rates) {
+    const lesson = MITO_STAGES[stage];
+    query('[data-stage-position]').textContent = exploring ? 'Full model' : `${stage + 1} of 5 · ${lesson.short}`;
+    query('[data-stage-title]').textContent = exploring ? 'Explore the connected processes' : lesson.title;
+    query('[data-stage-introduction]').textContent = exploring ? 'Use the controls below to change electron drive, leak or demand. The same membrane schematic now shows all processes together.' : lesson.introduction;
+    query('[data-stage-question]').textContent = exploring ? 'The model starts again from its reference balance.' : lesson.question;
+    visible('[data-guided-controls]', !exploring);
+    visible('.mito-stage-navigation', !exploring);
+    visible('[data-guide="explore"]', !exploring);
+    query('[data-guide="back"]').disabled = stage === 0;
+    query('[data-guide="next"]').textContent = stage === 4 ? 'Explore' : 'Next';
+    query('[data-stage-setup]').textContent = lesson.setup;
+    visible('[data-prediction-group]', !exploring && stage === 4 && runStatus === 'ready');
+    root.querySelectorAll('[data-prediction]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.prediction === prediction)));
+    const action = query('[data-guide="run"]');
+    action.textContent = stage === 0 ? lesson.action
+      : runStatus === 'running' ? clock?.paused ? 'Show completed result' : 'Pause experiment'
+        : runStatus === 'paused' ? 'Continue experiment'
+          : runStatus === 'complete' ? 'Run again' : pausedPreference ? 'Show experiment result' : lesson.action;
+    query('[data-stage-result]').textContent = stageExplanation(rates);
+    visible('[data-stage-result]', !exploring && runStatus !== 'ready' && stage > 0);
+    visible('[data-stage-quantity]', !exploring && stage > 0 && !(stage === 4 && runStatus === 'complete'));
+    const quantity = stage === 2 ? state.atp : stage === 3 ? rates.production / 0.84 : state.gradient;
+    const label = stage === 2 ? 'ATP pool' : stage === 3 ? 'ATP formation' : 'Proton gradient';
+    const description = stage === 2 ? state.atp > referenceState.atp + 0.02 ? 'Growing' : 'Initial pool'
+      : stage === 3 ? rates.production > referenceRates.production * 1.05 ? 'Faster than before' : 'Reference rate'
+        : state.gradient < 0.15 ? 'Weak' : state.gradient < 0.55 ? 'Moderate' : 'Strong';
+    query('[data-quantity-label]').textContent = label;
+    query('[data-quantity-description]').textContent = description;
+    query('[data-quantity-fill]').style.width = `${clamp(quantity) * 100}%`;
+    query('[data-quantity-fill]').style.background = stage === 2 ? colours.atp : stage === 3 ? colours.production : colours.gradient;
+    query('[data-quantity-meter]').setAttribute('aria-label', label);
+    query('[data-quantity-meter]').setAttribute('aria-valuenow', clamp(quantity).toFixed(3));
+    query('[data-quantity-meter]').setAttribute('aria-valuetext', `${description}; normalized teaching-model value`);
+    const showComparison = !exploring && stage === 4 && runStatus === 'complete';
+    visible('[data-leak-comparison]', showComparison);
+    if (showComparison) {
+      const ratios = { gradient: state.gradient / referenceState.gradient, production: rates.production / referenceRates.production, pump: rates.pump / referenceRates.pump };
+      for (const [key, ratio] of Object.entries(ratios)) {
+        query(`[data-comparison="${key}"]`).textContent = `${ratio.toFixed(2)} ×`;
+        query(`[data-comparison-bar="${key}"]`).style.width = `${clamp(ratio / 2) * 100}%`;
+      }
+    }
+  }
+
+  function renderExplorer(rates) {
+    if (!exploring) return;
     setValue(root, 'gradient', pct(state.gradient));
     setValue(root, 'atp', pct(state.atp));
     setValue(root, 'production', flux(rates.production));
     setValue(root, 'use', flux(rates.use));
-    ['pump', 'leak', 'synthase'].forEach(key => {
-      const path = root.querySelector(`[data-flow="${key}"]`);
-      path.setAttribute('stroke-width', 1.5 + rates[key] * 8);
-      path.style.opacity = rates[key] > 0.0005 ? '1' : '.18';
-      const progress = (state.time * rates[key] * 1.6 + (key === 'leak' ? 0.3 : key === 'synthase' ? 0.65 : 0)) % 1;
-      // Proton exit is beside the synthase stalk in the matrix, not through the catalytic head.
-      const synthasePosition = progress < 0.65 ? [380, 71 + 114 * progress / 0.65]
-        : progress < 0.85 ? quadraticPoint([380, 185], [380, 213], [408, 213], (progress - 0.65) / 0.2)
-          : [408 + 30 * (progress - 0.85) / 0.15, 213];
-      const position = key === 'pump' ? [100, 231 - 160 * progress] : key === 'leak' ? [240, 71 + 159 * progress] : synthasePosition;
-      updateParticle(root.querySelector(`[data-particle="${key}"]`), position, rates[key]);
-    });
-    root.querySelector('[data-electron-flow]').style.opacity = rates.pump > 0.0005 ? '1' : '.18';
-    root.querySelectorAll('[data-cloud]').forEach(dot => { dot.style.opacity = Number(dot.dataset.cloud) < Math.round(state.gradient * 12) ? '.75' : '.07'; });
-    const atpDirection = Math.abs(rates.atpBalance) < 0.002 ? 'staying nearly constant' : rates.atpBalance > 0 ? 'increasing' : 'decreasing';
-    const gradientDirection = Math.abs(rates.gradientBalance) < 0.002 ? 'nearly balanced' : rates.gradientBalance > 0 ? 'building' : 'falling';
-    root.querySelector('[data-feedback]').textContent = `The gradient is ${gradientDirection}. ATP formation is ${flux(rates.production)} and use is ${flux(rates.use)} relative flux units, so the ATP pool is ${atpDirection}.`;
-    const returnFlow = rates.synthase + rates.leak;
-    root.querySelector('[data-flow-balance]').textContent = returnFlow > 0.0005
-      ? `${pct(rates.leak / returnFlow)}% of proton return uses the leak path in the current model state. Pumping: ${flux(rates.pump)}; return through synthase: ${flux(rates.synthase)}; leak: ${flux(rates.leak)} (relative proton flux).`
-      : 'There is essentially no proton return in the current model state.';
+    const balance = Math.abs(rates.atpBalance) < 0.002 ? 'nearly balanced' : rates.atpBalance > 0 ? 'greater than use, so the ATP pool is growing' : 'less than use, so the ATP pool is shrinking';
+    query('[data-feedback]').textContent = `ATP formation is ${balance}. The values and traces use arbitrary model scales.`;
+    query('[data-flow-balance]').textContent = `Relative proton flux: pumping ${flux(rates.pump)}; return through synthase ${flux(rates.synthase)}; leak ${flux(rates.leak)}. Proton and ATP fluxes use different scales.`;
     root.querySelectorAll('[data-plot]').forEach(plot => updatePlot(plot, history));
     updatePlayback(root, clock, state);
   }
+
+  function render() {
+    const rates = currentRates();
+    root.dataset.guideStage = String(stage + 1);
+    root.dataset.mitoMode = exploring ? 'explore' : 'guided';
+    renderDiagram(rates);
+    renderGuide(rates);
+    renderExplorer(rates);
+  }
+
   function advance(amount) {
-    const steps = Math.max(1, Math.ceil(amount / 0.05));
-    for (let i = 0; i < steps; i += 1) {
-      state = stepMitochondria(state, params, amount / steps);
-      recordHistory(history, state, mitochondriaRates(state, params));
+    const count = Math.max(1, Math.ceil(amount / 0.05));
+    const dt = amount / count;
+    for (let i = 0; i < count; i += 1) {
+      const rates = currentRates();
+      for (const key of Object.keys(phases)) phases[key] = (phases[key] + rates[key] * dt * 1.6) % 1;
+      if (!exploring && stage === 1) {
+        state = { ...state, gradient: 1 - (1 - state.gradient) * Math.exp(-1.15 * params.drive * dt), time: state.time + dt };
+      } else state = stepMitochondria(state, params, dt);
+      if (exploring) recordHistory(history, state, currentRates());
     }
   }
-  function choosePreset(key) {
+
+  function finishRun() {
+    runStatus = 'complete';
+    clock.setPaused(true);
+    render();
+    announce(stageExplanation(currentRates()));
+  }
+
+  function finishWithoutMotion() {
+    const remaining = Math.max(0, MITO_STAGES[stage].duration - state.time);
+    advance(remaining);
+    finishRun();
+  }
+
+  function tick(amount) {
+    if (exploring) { advance(amount); return; }
+    if (runStatus !== 'running' || stage === 0) return;
+    const lesson = MITO_STAGES[stage];
+    advance(Math.min(amount * lesson.speed, Math.max(0, lesson.duration - state.time)));
+    if (state.time >= lesson.duration - 1e-7) finishRun();
+  }
+
+  function startRun() {
+    if (stage === 0) { stage = 1; resetStage(); announce(MITO_STAGES[stage].title); return; }
+    if (runStatus === 'running') {
+      if (clock.paused) finishWithoutMotion();
+      else { runStatus = 'paused'; clock.setPaused(true); }
+      return;
+    }
+    if (runStatus === 'paused') {
+      runStatus = 'running';
+      if (pausedPreference) finishWithoutMotion(); else clock.setPaused(false);
+      return;
+    }
+    const savedPrediction = prediction;
+    resetStage();
+    prediction = savedPrediction;
+    if (stage === 3) params.demand = 0.65;
+    if (stage === 4) params.leak = MITO_PRESETS.leak.leak;
+    runStatus = 'running';
+    if (pausedPreference) finishWithoutMotion();
+    else { clock.setPaused(false); render(); }
+  }
+
+  function chooseFullPreset(key) {
     params = { ...MITO_PRESETS[key] };
-    activePreset = key;
     state = { ...MITO_INITIAL_STATE };
+    activePreset = key;
+    phases = { pump: 0, synthase: 0, leak: 0, use: 0 };
     history = [makeHistory(state, mitochondriaRates(state, params))];
     updateFields(root, params, activePreset);
     render();
-    root.querySelector('[data-announcement]').textContent = `${root.querySelector(`[data-preset="${key}"] strong`).textContent} selected. The model starts from the reference gradient and ATP pool.`;
   }
-  const removeListeners = bindListeners(root, {
+
+  function setExploring(next) {
+    if (exploring === next) return;
+    clock.setPaused(true);
+    exploring = next;
+    if (next) {
+      chooseFullPreset('baseline');
+      if (!pausedPreference) clock.setPaused(false);
+      announce('Full model opened at its reference balance. All processes are active.');
+    } else {
+      resetStage();
+      announce(`Returned to stage ${stage + 1}. Its experiment has been reset.`);
+    }
+    render();
+  }
+
+  function onGuideClick(event) {
+    const predictionButton = event.target.closest('[data-prediction]');
+    if (predictionButton) { prediction = predictionButton.dataset.prediction; renderGuide(currentRates()); return; }
+    const action = event.target.closest('[data-guide]')?.dataset.guide;
+    if (!action) return;
+    if (action === 'run') startRun();
+    else if (action === 'back' || (action === 'next' && stage < 4)) {
+      stage = clamp(stage + (action === 'back' ? -1 : 1), 0, 4);
+      resetStage();
+      announce(`Stage ${stage + 1}: ${MITO_STAGES[stage].title}`);
+    } else if (action === 'explore' || action === 'next') {
+      explorer.open = true;
+      setExploring(true);
+      explorer.querySelector('summary').focus({ preventScroll: true });
+    }
+  }
+
+  function onExplorerToggle() { setExploring(explorer.open); }
+  root.addEventListener('click', onGuideClick);
+  explorer.addEventListener('toggle', onExplorerToggle);
+  const removeFullListeners = bindListeners(root, {
     parameter(key, value) {
-      params[key] = value; activePreset = null;
-      recordHistory(history, state, mitochondriaRates(state, params), true);
-      updateFields(root, params, activePreset); render();
+      if (!exploring) return;
+      params[key] = value;
+      activePreset = null;
+      recordHistory(history, state, currentRates(), true);
+      updateFields(root, params, activePreset);
+      render();
     },
-    preset: choosePreset,
+    preset(key) { if (exploring) chooseFullPreset(key); },
     action(action) {
+      if (!exploring) return;
       if (action === 'pause') clock.setPaused(!clock.paused);
-      if (action === 'step') { clock.setPaused(true); advance(1); recordHistory(history, state, mitochondriaRates(state, params), true); render(); }
-      if (action === 'reset') choosePreset('baseline');
+      else if (action === 'step') { clock.setPaused(true); advance(1); recordHistory(history, state, currentRates(), true); render(); }
+      else if (action === 'reset') chooseFullPreset('baseline');
     },
   });
-  updateFields(root, params, activePreset);
-  clock = createClock(root, options.paused ?? root.ownerDocument.defaultView.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false, advance, render);
-  render();
+  clock = createClock(root, true, tick, render);
+  resetStage();
   return {
-    setPaused(value) { clock.setPaused(value); },
-    destroy() { clock.destroy(); removeListeners(); root.replaceChildren(); root.classList.remove('mito-lab'); },
+    setPaused(value) {
+      pausedPreference = Boolean(value);
+      clock.setPaused(pausedPreference || (!exploring && runStatus !== 'running'));
+    },
+    destroy() {
+      clock.destroy();
+      removeFullListeners();
+      root.removeEventListener('click', onGuideClick);
+      explorer.removeEventListener('toggle', onExplorerToggle);
+      root.replaceChildren();
+      root.classList.remove('mito-lab');
+      delete root.dataset.guideStage;
+      delete root.dataset.mitoMode;
+    },
   };
 }

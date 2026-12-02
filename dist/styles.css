@@ -73,6 +73,11 @@ strong { font-weight: 600; }
 .try-this p { font-size: 15px; line-height: 1.7; margin: 0; }
 .reading-equation { font-size: 15px; line-height: 1.75; padding: 12px 0; color: #4b3c66; }
 .small-copy { font-size: 13px !important; line-height: 1.65 !important; color: var(--muted); }
+.chapter-introduction { max-width: 780px; margin-bottom: 28px; }
+.chapter-introduction p { margin-bottom: 16px; }
+.anatomy-context { margin-top: 28px; max-width: 650px; }
+.anatomy-context .anatomy-figure { float: none; width: auto; margin: 15px 0 0; }
+.anatomy-context .anatomy-figure img { max-width: 470px; margin: 0; }
 .lab-mount { min-width: 0; max-width: 100%; font-size: 15px; }
 .loading { color: var(--muted); padding: 40px 20px; text-align: center; border: 1px solid var(--line); font-size: 14px; }
 .load-error { border-left: 3px solid var(--coral); background: #fff6f3; padding: 18px; font-size: 15px; }
@@ -87,28 +92,6 @@ strong { font-weight: 600; }
 .transfer-question:last-child { border-bottom: 1px solid #e3e8ee; }
 .transfer-question summary { padding: 17px 8px 17px 0; cursor: pointer; line-height: 1.65; font-weight: 500; }
 .transfer-question p { padding: 2px 10px 5px 20px; color: var(--muted); margin-bottom: 20px; }
-
-.mechanism-lab { border-top: 2px solid #c7d5e5; padding: 20px 0 0; }
-.mechanism-lab h3 { font-size: 18px; margin-bottom: 14px; }
-.experiment-choice { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 19px; }
-.experiment-choice button { background: #fff; border: 1px solid #cfd7e0; border-radius: 4px; padding: 8px 11px; font-size: 14px; line-height: 1.4; }
-.experiment-choice button[aria-pressed="true"] { background: #eaf1fb; border-color: var(--blue); color: #23588e; }
-.mechanism-diagram { display: block; width: 100%; max-height: 260px; background: #f9fafc; border-radius: 5px; margin-bottom: 16px; }
-.mechanism-context { font-size: 14px; color: var(--muted); margin-bottom: 15px; line-height: 1.65; }
-.mechanism-prediction { font-size: 15px; border-left: 3px solid #b7c9e3; padding: 5px 0 5px 14px; margin: 18px 0; }
-.mechanism-prediction strong { display: block; margin-bottom: 5px; }
-.reveal-button { padding: 8px 14px; background: var(--blue); border: 1px solid var(--blue); color: #fff; border-radius: 4px; font-size: 14px; }
-.reveal-button:hover { background: #2b62a9; }
-.mechanism-result { margin-top: 19px; padding: 16px 18px; background: #f2f6fa; border-radius: 4px; font-size: 15px; line-height: 1.7; }
-.mechanism-result h4 { font-size: 15px; margin-bottom: 8px; letter-spacing: 0; }
-.mechanism-result p { margin-bottom: 12px; }
-.mechanism-result p:last-child { margin-bottom: 0; }
-.mechanism-scope { font-size: 13px; color: var(--muted); }
-.mechanism-citation { font-size: 13px; margin: 14px 0 0; }
-.mechanism-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
-.mechanism-legend span { display: flex; align-items: center; gap: 5px; }
-.legend-line { display: inline-block; width: 23px; height: 0; border-top: 2px solid var(--blue); }
-.legend-line.proposed { border-top: 2px dashed var(--coral); }
 
 .sources-section { border-top: 1px solid var(--line); padding: 48px 0 35px; scroll-margin-top: 96px; }
 .sources-section h2 { margin-bottom: 18px; }
@@ -193,14 +176,11 @@ strong { font-weight: 600; }
   .anatomy-figure { float: none; width: auto; max-width: 300px; margin: 12px auto 20px; }
   .chapter-number { font-size: 12px; }
   .try-this { padding-left: 12px; }
-  .experiment-choice { gap: 6px; }
-  .experiment-choice button { flex: 1 1 30%; font-size: 13px; padding: 8px; }
   .lab-mount.study-lab .st-controls label { flex-basis: 100%; }
   .source-body { padding-left: 29px; }
   .sources-list summary { gap: 8px; }
   .sources-list summary strong { font-size: 14px; }
   .transfer-question summary { font-size: 14px; }
-  .mechanism-result { padding: 14px; }
   .site-footer { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {

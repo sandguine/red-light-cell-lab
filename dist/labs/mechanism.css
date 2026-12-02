@@ -1,0 +1,41 @@
+.mechanism-guide { font-size: 16px; line-height: 1.6; color: #223047; }
+.mechanism-guide button { padding: 9px 13px; min-height: 42px; border: 1px solid #b9c5d2; border-radius: 4px; background: #fff; font-size: 14px; line-height: 1.4; }
+.mechanism-guide button:hover:not(:disabled) { background: #f3f6fa; border-color: #8294aa; }
+.mechanism-guide button:disabled { opacity: .55; }
+.mechanism-guide button[aria-pressed=true] { border-color: #3974c4; color: #214c80; background: #edf3fb; }
+.me-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+.me-steps button { display: inline-flex; gap: 8px; align-items: baseline; }
+.me-steps button span { font-size: 12px; color: #586475; font-variant-numeric: tabular-nums; }
+.me-layout { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(280px,1fr); gap: 35px; align-items: start; }
+.me-figure { min-width: 0; margin: 0; }
+.me-diagram { width: 100%; min-width: 0; }
+.me-diagram svg { display: block; width: 100%; font-family: inherit; font-size: 14px; }
+.me-diagram text { fill: #586475; }
+.me-diagram .me-compartment { font-size: 15px; fill: #223047; font-weight: 500; }
+.me-diagram .me-protein-label { font-size: 16px; font-weight: 600; fill: #223047; }
+.me-diagram .me-proton { fill: #278575; font-size: 16px; }
+.me-diagram .me-electron { fill: #3974c4; font-size: 16px; }
+.me-diagram .me-light-label { fill: #b6483c; font-size: 16px; font-weight: 600; }
+.me-diagram .me-unknown { fill: #b6483c; font-size: 25px; }
+.me-diagram .me-assay-label { fill: #275f9f; }
+.me-diagram .me-membrane-label { font-size: 14px; }
+.me-legend { display: flex; flex-wrap: wrap; gap: 7px 20px; font-size: 13px; color: #586475; margin: 10px 0 12px; }
+.me-legend span { display: flex; gap: 8px; align-items: center; }
+.me-legend i { width: 22px; border-top: 2px solid #3974c4; }
+.me-legend i.me-dashed { border-top: 2px dashed #ca5548; }
+.me-caption { color: #586475; font-size: 14px; line-height: 1.6; }
+.me-story { min-width: 0; }
+.me-story p { margin-bottom: 17px; }
+.me-count { font-size: 13px; color: #586475; margin: 0 0 8px !important; }
+.me-story h3 { font-size: 22px; margin-bottom: 17px; }
+.me-prediction { padding: 0 0 0 15px; border-left: 2px solid #df9a8e; margin: 23px 0 19px; }
+.me-prompt-label { display: block; font-size: 14px; color: #95443b; font-weight: 600; margin-bottom: 8px; }
+.me-question { margin: 0 !important; }
+.me-result { padding-top: 20px; }
+.me-result h4 { font-size: 17px; line-height: 1.5; letter-spacing: 0; margin-bottom: 12px; }
+.me-result p { margin-bottom: 13px; }
+.me-scope { color: #586475; font-size: 15px; }
+.me-citation { font-size: 13px; margin-top: 19px; margin-bottom: 0 !important; }
+.me-navigation { border-top: 1px solid #dce1e7; display: flex; gap: 15px; justify-content: space-between; margin-top: 25px; padding-top: 17px; }
+@media(max-width: 1100px) { .me-layout { grid-template-columns: 1fr; gap: 25px; } .me-figure { max-width: 640px; width: 100%; } }
+@media(max-width: 460px) { .me-steps { gap: 6px; margin-bottom: 20px; } .me-steps button { padding: 8px 10px; flex-grow: 1; } .me-layout { gap: 20px; } .me-navigation { gap: 10px; } .me-navigation button { padding-inline: 10px; } }

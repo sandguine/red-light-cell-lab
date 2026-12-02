@@ -15,6 +15,9 @@
 .study-lab a:hover { color: #163c6b; }
 .study-lab .st-instruction { margin: 20px 0 18px; max-width: 75ch; }
 .study-lab .st-controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; }
+.study-lab .st-muscle { max-width: 300px; }
+.study-lab .st-explore { margin-top: 16px; color: var(--st-muted); }
+.study-lab .st-explore .st-controls { margin: 12px 0 20px; }
 .study-lab .st-controls label { display: grid; gap: 5px; flex: 1 1 150px; min-width: 0; font-size: 14px; color: var(--st-muted); font-weight: 550; }
 .study-lab select { display: block; width: 100%; min-width: 0; min-height: 43px; padding: 8px 30px 8px 11px; color: var(--st-ink); background: #fff; border: 1px solid #aab7c7; border-radius: 4px; font: inherit; font-size: 15px; cursor: pointer; }
 .study-lab button { min-height: 40px; padding: 7px 11px; border: 1px solid #b9c5d2; border-radius: 4px; color: var(--st-ink); background: #fff; font: inherit; font-size: 14px; line-height: 1.4; cursor: pointer; }

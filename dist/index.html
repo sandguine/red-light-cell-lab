@@ -8,7 +8,9 @@
   <title>Red light therapy: mitochondria and ATP</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="labs/atp-intro.css">
   <link rel="stylesheet" href="labs/mitochondria.css">
+  <link rel="stylesheet" href="labs/mechanism.css">
   <link rel="stylesheet" href="labs/light.css">
   <link rel="stylesheet" href="labs/exposure.css">
   <link rel="stylesheet" href="labs/studies.css">
@@ -59,9 +61,7 @@
           <div class="lesson-copy">
             <p>Cells couple the breakdown of ATP to work such as moving molecules, maintaining ion gradients, and building other molecules. ATP is continually regenerated from ADP and inorganic phosphate, written here as Pᵢ. <a class="cite" href="#source-1">[1]</a></p>
             <p>At any moment, the amount of ATP depends on both how quickly it is made and how quickly it is used. A measurement of the ATP pool does not, by itself, tell you either rate.</p>
-            <div class="try-this"><h3>Try this</h3><p>Increase demand while keeping production capacity fixed. Then compare the two turnover presets. Can a similar ATP pool support different rates of activity?</p></div>
             <p class="reading-equation">Change in ATP pool<br><strong>= production − consumption</strong></p>
-            <p class="small-copy">This model holds ATP + ADP constant. It leaves out other reactions so you can see the balance clearly.</p>
           </div>
           <div class="lab-mount" id="energy-lab" aria-label="ATP supply and demand model"><p class="loading">Loading the ATP model…</p></div>
         </div>
@@ -70,16 +70,9 @@
 
       <section class="chapter" id="mitochondria" aria-labelledby="mito-title">
         <header class="chapter-heading"><span class="chapter-number">02</span><h2 id="mito-title">ATP production across a membrane</h2></header>
-        <div class="lesson-row">
-          <div class="lesson-copy">
-            <p>Electrons from chemical fuels pass through a respiratory chain in the mitochondrial inner membrane. Energy released along this chain drives proton pumping from the matrix to the intermembrane space. Oxygen accepts electrons at the end of the chain. <a class="cite" href="#source-1">[1]</a></p>
-            <figure class="anatomy-figure"><img src="assets/mitochondrion.svg" alt="Cutaway mitochondrion with a folded inner membrane and an enlargement of membrane proteins." width="900" height="560" loading="lazy"><figcaption>The inner membrane folds into cristae. The matrix is the compartment inside it.</figcaption></figure>
-            <p>The resulting difference in charge and proton concentration stores energy. Protons returning through <strong>ATP synthase</strong> help drive ATP formation on the matrix side. Protons that return through a leak bypass this coupling. <a class="cite" href="#source-1">[1]</a></p>
-            <div class="try-this"><h3>Try this</h3><p>Start with the baseline, then add a proton leak. Watch the gradient, ATP formation, and ATP pool together. Reset and reduce electron transport instead. Do the two changes affect every quantity in the same way?</p></div>
-            <p class="small-copy">The diagram groups several respiratory complexes into one pump. Its gradient combines electrical and chemical contributions into a single normalized quantity.</p>
-          </div>
-          <div class="lab-mount" id="mitochondria-lab" aria-label="Mitochondrial membrane model"><p class="loading">Loading the mitochondrial model…</p></div>
-        </div>
+        <div class="chapter-introduction"><p>The mitochondrial inner membrane separates two compartments. We will add the respiratory machinery to this same membrane one part at a time, then test how the parts depend on one another. <a class="cite" href="#source-1">[1]</a></p></div>
+        <div class="lab-mount" id="mitochondria-lab" aria-label="Guided mitochondrial membrane model"><p class="loading">Loading the mitochondrial model…</p></div>
+        <details class="reading-note anatomy-context"><summary>Where is this membrane inside a mitochondrion?</summary><figure class="anatomy-figure"><img src="assets/mitochondrion.svg" alt="Cutaway mitochondrion showing the outer membrane, intermembrane space, folded inner membrane, and matrix." width="900" height="560" loading="lazy"><figcaption>The inner membrane folds into cristae. The matrix is the compartment inside it. The teaching diagram shows one small patch of this membrane. <a class="cite" href="#source-1">[1]</a></figcaption></figure></details>
         <p class="chapter-bridge">This is the respiratory machinery a mitochondrial explanation of red light therapy has to connect to. First, the light has to reach and be absorbed by a molecule.</p>
       </section>
 
@@ -88,10 +81,8 @@
         <div class="lesson-row">
           <div class="lesson-copy">
             <p>Light moving through tissue can be absorbed or scattered. <strong>Absorption</strong> transfers a photon's energy to matter. <strong>Scattering</strong> changes its direction, which can lengthen its route or send it back out of the tissue. <a class="cite" href="#source-11">[11]</a></p>
-            <p>In this simplified slab, each trace is one possible path. The counts include all packets in the sample, while the diagram shows a smaller selection so you can follow individual paths.</p>
-            <div class="try-this"><h3>Try this</h3><p>Set absorption to zero and increase scattering. Do all the photons still reach the far surface? Next, add absorption and watch where the paths end.</p></div>
-            <p>Real transmission depends on wavelength, tissue, pigmentation, and equipment. One human transmission study found more transmission at 830 nm than 660 nm in the skin regions it measured; that result does not specify a universal penetration depth. <a class="cite" href="#source-6">[6]</a></p>
-            <p class="small-copy">This model is deliberately not calibrated to either wavelength. Absorption somewhere in tissue also does not identify which molecule absorbed the light.</p>
+            <p>Start with a clear slab, then introduce absorption and scattering separately. Each path represents one packet of light.</p>
+            <details class="reading-note"><summary>How does this compare with real tissue?</summary><p>Real transmission depends on wavelength, tissue, pigmentation, and equipment. One human study found more transmission at 830 nm than 660 nm in the skin regions it measured. That result does not give a universal penetration depth. This model uses normalized lengths and is not calibrated to either wavelength. <a class="cite" href="#source-6">[6]</a></p></details>
           </div>
           <div class="lab-mount" id="light-lab" aria-label="Light absorption and scattering model"><p class="loading">Loading the photon model…</p></div>
         </div>
@@ -100,22 +91,15 @@
 
       <section class="chapter" id="light-cell" aria-labelledby="mechanism-title">
         <header class="chapter-heading"><span class="chapter-number">04</span><h2 id="mechanism-title">Testing a cellular mechanism</h2></header>
-        <div class="lesson-row">
-          <div class="lesson-copy">
-            <p><strong>Cytochrome c oxidase (CCO)</strong>, also called complex IV, is the final enzyme of the respiratory chain. It helps reduce oxygen to water and contributes to proton pumping. It is a different protein from ATP synthase. <a class="cite" href="#source-1">[1]</a></p>
-            <p>Researchers have proposed that light changes CCO activity, or releases inhibitory nitric oxide from it. Experiments offer support for a mitochondrial contribution in some settings and challenges to a universal CCO explanation. <a class="cite" href="#source-2">[2]</a> <a class="cite" href="#source-3">[3]</a> <a class="cite" href="#source-7">[7]</a></p>
-            <div class="try-this"><h3>Compare the experimental settings</h3><p>What can you learn from an intact cell? What changes if you isolate the enzyme, or study cells that lack assembled CCO? Make a prediction before revealing each result.</p></div>
-            <p class="small-copy">These are different studies with different conditions and outcomes. They are not three arms of the same trial.</p>
-          </div>
-          <div class="lab-mount mechanism-lab" id="mechanism-lab" aria-label="Compare experiments on proposed CCO mechanisms"></div>
-        </div>
+        <div class="chapter-introduction"><p>Now place a proposed light-sensitive step in the respiratory pathway. Then compare what researchers learn by keeping the whole cell, isolating an enzyme, or removing that enzyme. The studies below have different conditions and outcomes; each tests a different part of the explanation.</p></div>
+        <div class="lab-mount" id="mechanism-lab" aria-label="Locate the proposed light interaction and compare experiments"></div>
         <div class="section-followup">
           <div class="lesson-row">
             <div class="lesson-copy">
               <h3>What did an ATP experiment measure?</h3>
               <p>Return to the pool-and-flow distinction from the first lesson. In this mouse experiment, researchers measured ATP content after a single combined red and near-infrared exposure. They sampled different groups at different times. <a class="cite" href="#source-9">[9]</a></p>
-              <div class="try-this"><h3>Try this</h3><p>Compare six hours with sham in each muscle, then compare 24 hours with sham. What changed? Which part of the production–consumption balance was actually measured?</p></div>
-              <p>Cellular effects may also involve signaling. In a separate fibroblast experiment, light changed ATP and reactive oxygen species (ROS); antioxidant experiments implicated ROS in activation of NF-κB, a signaling protein. A signal in a cell system still needs a separate connection to a clinical outcome. <a class="cite" href="#source-5">[5]</a></p>
+              <p>Which part of the production–consumption balance can these measurements identify?</p>
+              <details class="reading-note"><summary>Could cellular signaling also matter?</summary><p>In a separate fibroblast experiment, light changed ATP and reactive oxygen species (ROS); antioxidant experiments implicated ROS in activation of NF-κB, a signaling protein. A signal in a cell system still needs a separate connection to a clinical outcome. <a class="cite" href="#source-5">[5]</a></p></details>
             </div>
             <div class="lab-mount" id="atp-study" aria-label="Mouse muscle ATP study"><p class="loading">Loading the published ATP measurements…</p></div>
           </div>
@@ -129,8 +113,6 @@
           <div class="lesson-copy">
             <p><strong>Irradiance</strong> is power arriving per unit area. <strong>Radiant exposure</strong> is energy arriving per unit area over an interval. For constant light, multiply irradiance by time.</p>
             <p class="reading-equation"><strong>J/cm² = mW/cm² × seconds ÷ 1,000</strong></p>
-            <p>For pulsed light, the peak value applies while the light is on. The duty cycle is the fraction of a cycle spent on; frequency is the number of cycles per second. The area under the irradiance curve gives the energy.</p>
-            <div class="try-this"><h3>Try this</h3><p>Compare the two equal-energy examples. Then change pulse frequency while holding peak irradiance, duty cycle, and duration fixed. Which graph changes? Does the total energy change?</p></div>
             <p>Equal radiant exposure does not guarantee equal biological effects. In a mouse wound experiment, changing irradiance and duration while holding daily energy per area fixed changed outcomes. <a class="cite" href="#source-8">[8]</a></p>
             <details class="reading-note"><summary>Does a larger exposure always give a larger response?</summary><p>No universal increasing relationship is established. In one cultured-neuron experiment, ATP content was greatest at an intermediate tested exposure, while other measurements followed different patterns. That does not identify an optimal exposure for other cells or for people. <a class="cite" href="#source-4">[4]</a></p></details>
           </div>
@@ -145,7 +127,6 @@
           <div class="lesson-copy">
             <p>A human study can ask whether a protocol changes a particular outcome. The outcome, comparison group, and allocation method determine what its result can support.</p>
             <p>Here, the outcome was an ultrasound-derived <strong>collagen intensity score</strong>. The graph shows average changes after 30 sessions. The values are score points, not percentage increases in collagen. <a class="cite" href="#source-10">[10]</a></p>
-            <div class="try-this"><h3>Try this</h3><p>Compare red light with the untreated group, then compare it with the broader-spectrum protocol. Turn the SD whiskers on and off. How much does the group average tell you about variation between participants?</p></div>
             <p>Only the active treatment arms were randomized. The untreated group was recruited separately. This limits how confidently the untreated comparison can isolate the effect of light. <a class="cite" href="#source-10">[10]</a></p>
             <p class="small-copy">The ATP and skin studies were found through Reddit discussions, then checked against the papers. They are examples for learning how to read evidence, not a systematic review of effectiveness.</p>
           </div>

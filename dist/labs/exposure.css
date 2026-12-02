@@ -1,40 +1,54 @@
-.exposure-lab { color:#223047; font-size:15px; line-height:1.55; }
+.exposure-lab { color:#223047; font-size:16px; line-height:1.55; }
 .exposure-lab * { box-sizing:border-box; }
 .exposure-lab [hidden] { display:none!important; }
-.exposure-lab__mode { border:0; padding:0; margin:0 0 22px; display:flex; flex-wrap:wrap; gap:10px 24px; }
-.exposure-lab__mode legend { padding:0; margin-bottom:8px; font-weight:600; }
-.exposure-lab__mode label { display:flex; align-items:center; gap:7px; cursor:pointer; }
+.exposure-lab button { appearance:none; border:1px solid #cdd4dc; background:#fff; color:#223047; border-radius:5px; font:inherit; font-size:14px; padding:9px 12px; cursor:pointer; }
+.exposure-lab button:hover { background:#f4f6f8; border-color:#9aa8b8; }
+.exposure-lab button:focus-visible,.exposure-lab input:focus-visible,.exposure-lab summary:focus-visible { outline:3px solid #b8d1f2; outline-offset:3px; }
 .exposure-lab input { accent-color:#3974c4; }
-.exposure-lab__controls { display:grid; grid-template-columns:1fr 1fr; gap:20px 26px; }
-.exposure-lab__controls>label { display:block; font-weight:600; font-size:15px; }
-.exposure-lab__controls output { display:block; font-size:15px; color:#3974c4; font-weight:500; font-variant-numeric:tabular-nums; }
-.exposure-lab__controls input { display:block; width:100%; margin:10px 0 6px; cursor:pointer; }
-.exposure-lab__controls label>span:last-child:not(:first-child) { display:block; font-size:14px; font-weight:400; color:#586475; }
-.exposure-lab__equation { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:23px 0; margin:24px 0 18px; border-top:1px solid #e1e6eb; border-bottom:1px solid #e1e6eb; }
-.exposure-lab__equation>div { display:flex; flex-direction:column; gap:5px; }
-.exposure-lab__equation strong { font-size:clamp(16px,2vw,23px); font-weight:600; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
-.exposure-lab__equation span { font-size:13px; color:#586475; }
-.exposure-lab__equation .exposure-lab__operator { font-size:22px; }
-.exposure-lab__graphs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:24px; }
-.exposure-lab h4 { font-size:15px; font-weight:600; margin:0 0 12px; }
+.exposure-lab__steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-bottom:22px; padding-bottom:10px; border-bottom:1px solid #e1e6eb; }
+.exposure-lab__steps button { display:flex; align-items:center; justify-content:center; gap:7px; border-color:transparent; padding:8px 5px; line-height:1.35; }
+.exposure-lab__steps button span { color:#7a8594; font-size:13px; }
+.exposure-lab__steps button[aria-current] { background:#f0f5fb; color:#295d9f; border-color:#b8cee9; }
+.exposure-lab__question { font-size:18px; font-weight:600; margin:0 0 8px; letter-spacing:-.01em; }
+.exposure-lab__context { margin:0 0 16px; color:#586475; font-size:16px; }
+.exposure-lab__prediction { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; }
+.exposure-lab__prediction button[aria-pressed="true"],.exposure-lab__comparisons button[aria-pressed="true"] { border-color:#3974c4; color:#295d9f; background:#eef4fc; }
+.exposure-lab__guide-control { display:block; max-width:430px; padding:0 0 16px; font-size:14px; font-weight:600; }
+.exposure-lab__guide-control output { float:right; color:#3974c4; font-variant-numeric:tabular-nums; }
+.exposure-lab__guide-control input { display:block; width:100%; margin:13px 0 9px; cursor:pointer; }
+.exposure-lab__guide-control>span { display:block; color:#586475; font-size:14px; font-weight:400; }
+.exposure-lab__comparisons { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; }
+.exposure-lab__reading { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px 22px; margin:0 0 23px; padding-top:17px; border-top:1px solid #e1e6eb; }
+.exposure-lab__reading>div { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 13px; }
+.exposure-lab__reading>div>span { font-size:14px; color:#586475; }
+.exposure-lab__reading strong { font-size:23px; font-weight:600; font-variant-numeric:tabular-nums; }
+.exposure-lab__reading p { font-size:14px; color:#586475; margin:0; }
+.exposure-lab__graphs { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; }
+.exposure-lab__graphs--paired { grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); }
 .exposure-lab__graphs>div { min-width:0; }
+.exposure-lab__area-figure { width:100%; max-width:520px; margin:0 auto; }
+.exposure-lab__graphs h4 { font-size:14px; font-weight:500; margin:0 0 8px; }
 .exposure-lab__graphs svg { display:block; width:100%; max-width:520px; margin:0 auto; height:auto; overflow:visible; }
 .exposure-lab__graphs p { font-size:14px; color:#586475; margin:8px 0 0; }
 .exposure-lab__legend { display:inline-block; width:16px; height:2px; vertical-align:middle; margin-right:4px; }
 .exposure-lab__legend--peak { background:#ca5548; }
 .exposure-lab__legend--average { background:repeating-linear-gradient(to right,#3974c4 0 4px,transparent 4px 6px); margin-left:10px; }
-.exposure-lab__feedback { margin:26px 0 22px; border-left:3px solid #3974c4; padding-left:14px; }
-.exposure-lab__comparisons { padding-top:20px; border-top:1px solid #e1e6eb; }
-.exposure-lab__comparisons>div,.exposure-lab__prediction>div { display:flex; flex-wrap:wrap; gap:8px; }
-.exposure-lab__comparisons p { color:#586475; font-size:14px; margin:11px 0 0; }
-.exposure-lab__prediction { margin-top:22px; padding-top:20px; border-top:1px solid #e1e6eb; }
-.exposure-lab__prediction p { margin:0 0 12px; }
-.exposure-lab__prediction [data-answer] { margin:15px 0 0; padding-left:14px; border-left:3px solid #b78327; }
-.exposure-lab button { appearance:none; border:1px solid #cdd4dc; background:#fff; color:#223047; border-radius:5px; font:inherit; font-size:14px; padding:8px 12px; cursor:pointer; }
-.exposure-lab button:hover { background:#f4f6f8; border-color:#9aa8b8; }
-.exposure-lab button:focus-visible,.exposure-lab input:focus-visible,.exposure-lab summary:focus-visible { outline:3px solid #b8d1f2; outline-offset:3px; }
-.exposure-lab__assumptions { margin-top:20px; font-size:14px; color:#586475; }
-.exposure-lab__assumptions summary { cursor:pointer; font-weight:500; color:#223047; }
-.exposure-lab__assumptions p { margin:10px 0; }
-@media(max-width:850px) { .exposure-lab__graphs { grid-template-columns:1fr; gap:26px; } .exposure-lab__graphs svg { max-width:520px; margin:0 auto; } }
-@media(max-width:460px) { .exposure-lab__equation { display:grid; grid-template-columns:1fr auto 1fr; gap:14px 8px; } .exposure-lab__equation>div:last-child { grid-column:2/4; } .exposure-lab__equation>.exposure-lab__operator:nth-child(4) { grid-column:1; justify-self:end; } .exposure-lab__controls { gap:18px; } .exposure-lab__equation strong { font-size:18px; } }
+.exposure-lab__feedback { margin:24px 0 18px; border-left:3px solid #3974c4; padding-left:14px; font-size:16px; }
+.exposure-lab .exposure-lab__primary { background:#3974c4; border-color:#3974c4; color:#fff; font-weight:500; padding:10px 16px; }
+.exposure-lab .exposure-lab__primary:hover { background:#2f63a8; border-color:#2f63a8; }
+.exposure-lab__explore { margin-top:23px; padding-top:18px; border-top:1px solid #e1e6eb; }
+.exposure-lab__explore summary,.exposure-lab__assumptions summary { cursor:pointer; color:#223047; font-weight:500; font-size:14px; }
+.exposure-lab__explore>p { color:#586475; margin:13px 0 20px; }
+.exposure-lab__mode { border:0; padding:0; margin:0 0 22px; display:flex; flex-wrap:wrap; gap:10px 24px; }
+.exposure-lab__mode legend { padding:0; margin-bottom:8px; font-size:14px; font-weight:600; }
+.exposure-lab__mode label { display:flex; align-items:center; gap:7px; cursor:pointer; font-size:14px; }
+.exposure-lab__controls { display:grid; grid-template-columns:1fr 1fr; gap:20px 26px; }
+.exposure-lab__controls>label { display:block; font-weight:600; font-size:14px; }
+.exposure-lab__controls output { display:block; font-size:14px; color:#3974c4; font-weight:500; font-variant-numeric:tabular-nums; }
+.exposure-lab__controls input { display:block; width:100%; margin:10px 0 6px; cursor:pointer; }
+.exposure-lab__controls label>span:last-child:not(:first-child) { display:block; font-size:14px; font-weight:400; color:#586475; }
+.exposure-lab__presets { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+.exposure-lab__assumptions { margin-top:16px; color:#586475; }
+.exposure-lab__assumptions p { font-size:16px; margin:12px 0; }
+@media(max-width:640px) { .exposure-lab__graphs--paired { grid-template-columns:1fr; } }
+@media(max-width:400px) { .exposure-lab__steps button { flex-direction:column; gap:3px; } .exposure-lab__prediction { display:grid; grid-template-columns:1fr; } .exposure-lab__primary { width:100%; } .exposure-lab__controls { grid-template-columns:1fr; gap:18px; } }
