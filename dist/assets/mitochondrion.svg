@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="mitochondrion-title mitochondrion-desc">
+  <title id="mitochondrion-title">A cutaway view of a mitochondrion</title>
+  <desc id="mitochondrion-desc">An original schematic showing the outer membrane, the intermembrane space, and the continuous inner membrane folded into cristae. The dark interior is the matrix. A circular enlargement shows two distinct proteins in the inner membrane: cytochrome c oxidase and ATP synthase, with the ATP synthase head facing the matrix. Gold H plus symbols represent protons. Shapes, molecule numbers, and distances are illustrative and not to scale.</desc>
+  <defs>
+    <linearGradient id="mito-shell" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#ffb49e"/>
+      <stop offset="0.3" stop-color="#eb766c"/>
+      <stop offset="0.7" stop-color="#914353"/>
+      <stop offset="1" stop-color="#422a40"/>
+    </linearGradient>
+    <linearGradient id="mito-space" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#a14f61"/>
+      <stop offset="0.48" stop-color="#693544"/>
+      <stop offset="1" stop-color="#3d2638"/>
+    </linearGradient>
+    <radialGradient id="mito-matrix" cx="42%" cy="38%" r="78%">
+      <stop offset="0" stop-color="#65313d"/>
+      <stop offset="0.55" stop-color="#402937"/>
+      <stop offset="1" stop-color="#1a1e2d"/>
+    </radialGradient>
+    <linearGradient id="mito-inner-edge" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0" stop-color="#ffc2aa"/>
+      <stop offset="0.5" stop-color="#f88c8b"/>
+      <stop offset="1" stop-color="#c46476"/>
+    </linearGradient>
+    <radialGradient id="mito-ambient">
+      <stop stop-color="#f26c69" stop-opacity="0.15"/>
+      <stop offset="0.68" stop-color="#ba4355" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#ba4355" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mito-inset-bg" cx="40%" cy="25%" r="95%">
+      <stop stop-color="#3f3048"/>
+      <stop offset="1" stop-color="#151a29"/>
+    </radialGradient>
+    <linearGradient id="mito-protein" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffb098"/>
+      <stop offset="1" stop-color="#c94d60"/>
+    </linearGradient>
+    <linearGradient id="mito-atpase" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#eee0ff"/>
+      <stop offset="0.5" stop-color="#b7a5f0"/>
+      <stop offset="1" stop-color="#7569b8"/>
+    </linearGradient>
+    <filter id="mito-shadow" x="-15%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#060910" flood-opacity="0.45"/>
+    </filter>
+    <filter id="mito-soft-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <path id="mito-outer-shape" d="M100 296 C83 224 140 141 238 127 C302 116 332 148 397 139 C456 133 499 104 576 113 C683 124 761 170 788 238 C819 316 768 386 677 416 C608 439 560 414 499 414 C423 414 395 449 316 439 C212 428 127 379 100 296Z"/>
+    <path id="mito-inner-shape" d="M128 282 C111 222 163 165 237 154 C273 149 297 162 329 164 C329 190 316 205 290 222 C268 235 265 249 278 254 C293 259 315 239 335 223 C355 206 368 185 369 165 C391 166 413 164 434 159 C445 184 434 210 416 228 C398 247 395 262 409 267 C424 270 438 247 455 228 C475 205 480 177 477 146 C507 136 539 134 571 143 C586 167 581 189 565 207 C545 230 531 248 541 259 C554 270 574 249 589 231 C610 207 623 180 610 151 C674 166 720 199 741 242 C759 281 748 316 719 342 C696 361 676 375 650 384 C631 371 622 353 626 330 C629 308 626 294 613 295 C599 297 598 318 598 337 C599 361 608 382 622 394 C590 400 562 392 535 390 C515 368 518 348 525 325 C532 304 526 289 514 292 C499 295 492 320 490 341 C488 359 491 376 499 390 C474 390 450 399 428 406 C408 392 398 368 401 343 C403 323 397 310 386 313 C372 318 372 341 375 360 C379 381 385 397 397 414 C371 422 344 425 316 418 C293 400 281 373 286 349 C288 328 282 313 270 317 C255 323 255 345 259 363 C264 386 273 400 283 411 C211 391 151 345 128 282Z"/>
+    <clipPath id="mito-matrix-clip"><use href="#mito-inner-shape"/></clipPath>
+    <clipPath id="mito-inset-clip"><circle cx="766" cy="420" r="91"/></clipPath>
+  </defs>
+
+  <ellipse cx="448" cy="285" rx="410" ry="242" fill="url(#mito-ambient)"/>
+
+  <g filter="url(#mito-shadow)">
+    <g id="outer-membrane">
+      <use href="#mito-outer-shape" fill="url(#mito-space)" stroke="url(#mito-shell)" stroke-width="17"/>
+      <use href="#mito-outer-shape" fill="none" stroke="#ffd2bd" stroke-width="2.2" opacity="0.67"/>
+      <use href="#mito-outer-shape" fill="none" stroke="#ffd4bd" stroke-width="3.3" stroke-dasharray="0.1 10" stroke-linecap="round" opacity="0.38"/>
+    </g>
+
+    <g id="matrix">
+      <use href="#mito-inner-shape" fill="url(#mito-matrix)"/>
+      <g clip-path="url(#mito-matrix-clip)">
+        <g fill="#e48b88" opacity="0.29">
+          <circle cx="188" cy="236" r="3.2"/><circle cx="217" cy="280" r="2.8"/>
+          <circle cx="235" cy="195" r="2.3"/><circle cx="253" cy="284" r="3.4"/>
+          <circle cx="326" cy="285" r="2.8"/><circle cx="350" cy="239" r="2.1"/>
+          <circle cx="347" cy="372" r="3.2"/><circle cx="326" cy="328" r="2.2"/>
+          <circle cx="458" cy="299" r="2.9"/><circle cx="452" cy="365" r="2.1"/>
+          <circle cx="488" cy="247" r="3.6"/><circle cx="519" cy="200" r="2.4"/>
+          <circle cx="561" cy="311" r="3.1"/><circle cx="568" cy="360" r="2.4"/>
+          <circle cx="637" cy="229" r="3.2"/><circle cx="665" cy="263" r="2.4"/>
+          <circle cx="677" cy="325" r="3.4"/><circle cx="704" cy="291" r="2.2"/>
+          <circle cx="200" cy="324" r="2.8"/><circle cx="235" cy="354" r="2.1"/>
+        </g>
+        <g fill="none" stroke="#d88987" stroke-width="2.5" opacity="0.4">
+          <path d="M330 293 C325 278 347 271 362 283 C379 296 363 311 348 303 C333 296 351 277 363 284"/>
+          <path d="M637 286 C622 270 634 253 651 262 C670 272 658 292 643 284 C627 277 635 263 646 264"/>
+        </g>
+        <g fill="#a59fc8" opacity="0.3">
+          <circle cx="192" cy="269" r="4.7"/><circle cx="197" cy="273" r="3.5"/>
+          <circle cx="465" cy="334" r="4.4"/><circle cx="469" cy="338" r="3.1"/>
+          <circle cx="543" cy="279" r="4.7"/><circle cx="548" cy="283" r="3.2"/>
+          <circle cx="683" cy="225" r="4.3"/><circle cx="688" cy="229" r="3.1"/>
+        </g>
+      </g>
+    </g>
+
+    <g id="inner-membrane">
+      <use href="#mito-inner-shape" fill="none" stroke="#ad5268" stroke-width="14" stroke-linejoin="round"/>
+      <use href="#mito-inner-shape" fill="none" stroke="url(#mito-inner-edge)" stroke-width="8.5" stroke-linejoin="round"/>
+      <use href="#mito-inner-shape" fill="none" stroke="#ffe0c8" stroke-width="1.6" opacity="0.74"/>
+    </g>
+
+    <g id="cristae" fill="none" stroke="#ffbdab" stroke-linecap="round" opacity="0.38">
+      <path d="M347 170 C347 199 328 219 302 239" stroke-width="2"/>
+      <path d="M457 155 C464 202 437 229 420 250" stroke-width="2"/>
+      <path d="M592 149 C609 195 568 229 551 247" stroke-width="2"/>
+      <path d="M274 336 C269 361 278 390 298 409" stroke-width="2"/>
+      <path d="M388 331 C382 363 396 392 413 405" stroke-width="2"/>
+      <path d="M513 310 C501 343 506 367 520 388" stroke-width="2"/>
+      <path d="M614 312 C605 343 617 374 635 388" stroke-width="2"/>
+    </g>
+
+    <g fill="#ffe2a6" opacity="0.85">
+      <circle cx="233" cy="137" r="3"/><circle cx="382" cy="151" r="2.6"/>
+      <circle cx="497" cy="132" r="3"/><circle cx="647" cy="149" r="2.8"/>
+      <circle cx="763" cy="245" r="3"/><circle cx="753" cy="323" r="2.6"/>
+      <circle cx="543" cy="404" r="2.6"/><circle cx="357" cy="433" r="2.8"/>
+      <circle cx="185" cy="384" r="2.8"/><circle cx="116" cy="258" r="2.5"/>
+    </g>
+
+    <g opacity="0.9" fill="url(#mito-atpase)" stroke="#ded2ff" stroke-width="1">
+      <g transform="translate(338 215) rotate(-45)"><rect x="-5" y="-5" width="10" height="11" rx="4"/><path d="M-2 5 V15 H2 V5Z"/><ellipse cx="0" cy="20" rx="9" ry="7"/></g>
+      <g transform="translate(466 215) rotate(-35)"><rect x="-5" y="-5" width="10" height="11" rx="4"/><path d="M-2 5 V15 H2 V5Z"/><ellipse cx="0" cy="20" rx="9" ry="7"/></g>
+      <g transform="translate(590 229) rotate(-37)"><rect x="-5" y="-5" width="10" height="11" rx="4"/><path d="M-2 5 V15 H2 V5Z"/><ellipse cx="0" cy="20" rx="9" ry="7"/></g>
+      <g transform="translate(494 348) rotate(90)"><rect x="-5" y="-5" width="10" height="11" rx="4"/><path d="M-2 5 V15 H2 V5Z"/><ellipse cx="0" cy="20" rx="9" ry="7"/></g>
+    </g>
+  </g>
+
+  <g aria-hidden="true">
+    <circle cx="620" cy="342" r="28" fill="none" stroke="#dac5ed" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.72"/>
+    <path d="M645 330 L720 342 M642 359 L679 417" fill="none" stroke="#b0a1c1" stroke-width="1.1" opacity="0.5"/>
+  </g>
+
+  <g id="membrane-inset" filter="url(#mito-shadow)">
+    <circle cx="766" cy="420" r="94" fill="#141925" stroke="#7a647f" stroke-width="1"/>
+    <g clip-path="url(#mito-inset-clip)">
+      <circle cx="766" cy="420" r="91" fill="url(#mito-inset-bg)"/>
+      <path d="M671 409 H863 V429 H671Z" fill="#e58389" opacity="0.32"/>
+      <path d="M671 410 H863 M671 428 H863" stroke="#eeb0a5" stroke-width="4" stroke-dasharray="0.1 7" stroke-linecap="round"/>
+      <path d="M671 413 H863 M671 425 H863" stroke="#d4858c" stroke-width="2" opacity="0.8"/>
+
+      <g id="focus-cco">
+        <path d="M714 396 C706 399 707 409 710 416 C705 423 708 435 716 438 C720 440 726 437 728 431 C737 438 746 434 747 426 C749 419 742 413 744 406 C746 397 738 391 732 395 C727 389 719 389 714 396Z" fill="url(#mito-protein)" stroke="#ffd1b5" stroke-width="1.3"/>
+        <path d="M718 402 C723 409 718 417 721 430 M733 401 C730 413 738 418 735 429" fill="none" stroke="#963b53" stroke-width="2" opacity="0.65"/>
+        <circle cx="726" cy="414" r="4.6" fill="#ffe0a6" stroke="#8c394d" stroke-width="1.2"/>
+        <circle cx="735" cy="419" r="2.7" fill="#b6e0d2"/>
+      </g>
+
+      <g id="focus-atpsynthase">
+        <rect x="785" y="401" width="27" height="34" rx="12" fill="url(#mito-atpase)" stroke="#f1e5ff" stroke-width="1.3"/>
+        <path d="M793 406 V429 M800 405 V430 M807 407 V428" stroke="#6c62a8" stroke-width="2" opacity="0.6"/>
+        <path d="M796 433 V452 H802 V433Z" fill="#d6c7fa"/>
+        <path d="M812 414 C820 417 819 447 809 456" fill="none" stroke="#aa98d8" stroke-width="3"/>
+        <ellipse cx="798" cy="462" rx="23" ry="16" fill="url(#mito-atpase)" stroke="#e6d7ff" stroke-width="1.3"/>
+        <path d="M779 457 C790 454 807 454 817 459 M779 465 C791 470 805 471 816 466" fill="none" stroke="#7668ae" stroke-width="1.5" opacity="0.6"/>
+      </g>
+
+      <g font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#ffdea0">
+        <text x="722" y="377">H⁺</text><text x="758" y="395">H⁺</text><text x="802" y="380">H⁺</text>
+        <text x="741" y="475" opacity="0.65">H⁺</text>
+      </g>
+      <g fill="#ffce84" opacity="0.26" filter="url(#mito-soft-glow)">
+        <circle cx="720" cy="372" r="8"/><circle cx="757" cy="390" r="8"/><circle cx="800" cy="375" r="8"/>
+      </g>
+    </g>
+    <circle cx="766" cy="420" r="91" fill="none" stroke="#d3bbd3" stroke-width="1" opacity="0.65"/>
+  </g>
+</svg>

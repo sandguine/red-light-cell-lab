@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-01",
+  "description": "Original interactive charts transcribed from primary papers discovered through Reddit discussions. Reddit and commercial explainers are discovery links, not the data source. No original figure artwork is reproduced.",
+  "charts": [
+    {
+      "id": "atp",
+      "title": "ATP after a single light exposure",
+      "subtitle": "Separate groups sampled after red + near-infrared LED exposure",
+      "model": "Mouse muscle experiment",
+      "unit": "nmol ATP / mg protein",
+      "series": [
+        {
+          "id": "soleus",
+          "label": "Soleus",
+          "values": [
+            {
+              "group": "Sham",
+              "value": 27.48,
+              "n": 5
+            },
+            {
+              "group": "5 min",
+              "value": 36.62,
+              "n": 5
+            },
+            {
+              "group": "3 h",
+              "value": 57.92,
+              "n": 5
+            },
+            {
+              "group": "6 h",
+              "value": 85.8,
+              "n": 5
+            },
+            {
+              "group": "24 h",
+              "value": 45.54,
+              "n": 5
+            }
+          ]
+        },
+        {
+          "id": "gastrocnemius",
+          "label": "Gastrocnemius",
+          "values": [
+            {
+              "group": "Sham",
+              "value": 18.71,
+              "n": 5
+            },
+            {
+              "group": "5 min",
+              "value": 23.3,
+              "n": 5
+            },
+            {
+              "group": "3 h",
+              "value": 87.67,
+              "n": 5
+            },
+            {
+              "group": "6 h",
+              "value": 142.3,
+              "n": 5
+            },
+            {
+              "group": "24 h",
+              "value": 39.72,
+              "n": 5
+            }
+          ]
+        }
+      ],
+      "source": {
+        "title": "Ferraresi et al. (2015)",
+        "articleTitle": "Time response of increases in ATP and muscle resistance to fatigue after low-level laser (light) therapy (LLLT) in mice",
+        "url": "https://www.academia.edu/11922685/Time_response_of_increases_in_ATP_and_muscle_resistance_to_fatigue_after_low_level_laser_light_therapy_LLLT_in_mice",
+        "doi": "10.1007/s10103-015-1723-8",
+        "locator": "Results text and Figure 4a–b",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/25700769/"
+      },
+      "reddit": {
+        "title": "After a single 5–10 minute red/NIR session, how long does mitochondrial ATP production remain elevated?",
+        "url": "https://www.reddit.com/r/redlighttherapy/comments/1vvc3fk/after_a_single_510_minute_rednir_session_how_long/",
+        "date": "2026-08-22",
+        "trail": [
+          {
+            "title": "GembaRed explainer linked in the discussion; study cited as reference 3",
+            "url": "https://gembared.com/blogs/musings/how-often-should-we-use-red-light-therapy-the-hidden-secrets-of-cumulative-dose"
+          }
+        ],
+        "provenance": "An August 25 comment links the commercial explainer, which cites the primary study. This is not a direct Reddit upload of the study figure."
+      },
+      "interpretation": "Six hours had the highest ATP content among the sampled times. ATP content is a measured pool, not a measurement of ATP-production rate.",
+      "limitations": [
+        "Different mice supplied each time point; sham is a separate control assessed after 5 minutes, not a pretreatment baseline.",
+        "Small groups (n = 5). At 24 hours, soleus did not differ significantly from sham; gastrocnemius did.",
+        "This experiment cannot establish an optimal human treatment schedule."
+      ],
+      "measurementNote": "Means only. The inspected manuscript does not define its reported ± quantity as SD or SEM, so no error bars are inferred.",
+      "protocol": "Male mice; combined 630 ± 10 and 850 ± 20 nm LEDs; 80 mW/cm² for 90 seconds (7.2 J/cm²).",
+      "transcription": "Exact published numbers, manually transcribed; no curve digitization or interpolation.",
+      "rights": "New chart from factual numerical results; no publisher figure artwork copied."
+    },
+    {
+      "id": "collagen",
+      "title": "Change in collagen intensity score",
+      "subtitle": "Ultrasound-derived collagen intensity score after 30 sessions",
+      "model": "Human controlled study",
+      "unit": "score points",
+      "values": [
+        {
+          "group": "Red light (RLT)",
+          "value": 5.75,
+          "sd": 4.54,
+          "n": 57
+        },
+        {
+          "group": "Broad spectrum (ELT)",
+          "value": 6.4,
+          "sd": 5.17,
+          "n": 48
+        },
+        {
+          "group": "Untreated control",
+          "value": -0.26,
+          "sd": 5.09,
+          "n": 23
+        }
+      ],
+      "source": {
+        "title": "Wunsch & Matuschka (2014)",
+        "articleTitle": "A Controlled Trial to Determine the Efficacy of Red and Near-Infrared Light Treatment in Patient Satisfaction, Reduction of Fine Lines, Wrinkles, Skin Roughness, and Intradermal Collagen Density Increase",
+        "url": "https://journals.sagepub.com/doi/full/10.1089/pho.2013.3616",
+        "doi": "10.1089/pho.2013.3616",
+        "locator": "Table 3; change = after 30 sessions − baseline",
+        "fullText": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3926176/"
+      },
+      "reddit": {
+        "title": "Trying to figure out if red light therapy is worth it for skin and collagen?",
+        "url": "https://www.reddit.com/r/Biohackers/comments/1qq4cu6/trying_to_figure_out_if_red_light_therapy_is/",
+        "date": "2026-01-29",
+        "trail": [
+          {
+            "title": "Study linked in the post (PubMed)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24286286/"
+          },
+          {
+            "title": "Full text linked in a comment",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3926176/"
+          }
+        ],
+        "provenance": "Recreated from the study linked in this Reddit discussion; the discussion is not the source of the numerical data."
+      },
+      "interpretation": "The treated groups had larger average score increases than the untreated group. ELT was not significantly different from RLT. These are score points, not percentage increases in collagen.",
+      "limitations": [
+        "Only active treatment arms were randomized. Controls were recruited separately, mainly from manufacturer employees.",
+        "Industry-funded study using gas-discharge lamps; results cannot be assumed for every consumer LED mask.",
+        "The ultrasound score is a surrogate outcome. SD describes variation between participants, not uncertainty in the mean."
+      ],
+      "measurementNote": "Dots show means. Optional whiskers show ±1 standard deviation (SD), not confidence intervals.",
+      "protocol": "RLT: predominantly 611–650 nm; ELT: 570–850 nm. Thirty sessions, scheduled twice weekly.",
+      "transcription": "Exact means, SDs, and group sizes transcribed from Table 3.",
+      "rights": "Original visualization of reported numerical results; no original figure artwork copied. Publisher lists the article as CC BY 4.0."
+    }
+  ]
+}
